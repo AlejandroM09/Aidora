@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="array_ubicaciones">
+        <item>Hospital</item>
+        <item>ONG</item>
+        <item>Hospital</item>
+        <item>ONG</item>
+    </string-array>
+
+    <string-array name="array_parentescos">
+        <item>Cuidador</item>
+        <item>Familiar</item>
+        <item>Conocido</item>
+    </string-array>
+</resources>

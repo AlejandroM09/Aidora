@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sesion"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background">
+
+    <LinearLayout
+        android:id="@+id/encabezado"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/color_primary"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/imgUsuario"
+            android:layout_width="80dp"
+            android:layout_height="60dp"
+            android:src="@drawable/sesion" />
+
+        <TextView
+            android:id="@+id/txtNombreUsuario"
+            style="@style/Texto.Claro.Negrita"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Nombre de usuario"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <include
+        android:id="@+id/navInferior"
+        layout="@layout/navegador2"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_alignParentBottom="true" />
+
+    <ScrollView
+        android:id="@+id/scrollSesion"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/navInferior"
+        android:layout_below="@id/encabezado"
+        android:fillViewport="true">
+        <LinearLayout
+            android:id="@+id/contenidoSesion"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@id/navInferior"
+            android:layout_below="@id/encabezado"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtNombreCompleto"
+                style="@style/Texto.Oscuro.Negrita.Caja"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="Nombre completo:"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/txtContraseña"
+                style="@style/Texto.Oscuro.Negrita.Caja"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Contraseña:"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/txtEntregadas"
+                style="@style/Texto.Oscuro.Negrita.Caja"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Donaciones entregadas:"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/txtRecibidas"
+                style="@style/Texto.Oscuro.Negrita.Caja"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Donaciones recibidas:"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:id="@+id/cardApoyo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/contenedor_gris"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/txtApoyoLabel"
+                    style="@style/Texto.Oscuro.Negrita"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Apoyo de cuidador/familiar:"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/txtApoyo"
+                    style="@style/Texto.Secundario"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Ninguno registrado"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnRegistrar"
+                    style="@style/Boton.Fondo.Registrar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="4dp"
+                    android:text="Registrar"  />
+            </LinearLayout>
+            <Button
+                android:id="@+id/btnEditarPerfil"
+                style="@style/Boton.Fondo.Oscuro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:text="Editar Perfil"/>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

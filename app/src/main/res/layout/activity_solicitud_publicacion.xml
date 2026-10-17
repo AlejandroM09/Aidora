@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/detalleMiPublicacion"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background">
+
+    <TextView
+        android:id="@+id/txtTitulo"
+        style="@style/Texto.Claro.Negrita.Encabezado"
+        android:layout_width="match_parent"
+        android:layout_height="86dp"
+        android:layout_alignParentTop="true"
+        android:text="Mis publicaciones"
+        android:textSize="26sp"/>
+
+    <include
+        android:id="@+id/navInferior"
+        layout="@layout/navegador3"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_alignParentBottom="true" />
+
+    <ScrollView
+        android:id="@+id/scrollDetalleMiPublicacion"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/navInferior"
+        android:layout_below="@id/txtTitulo"
+        android:clipToPadding="false"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:id="@+id/cardPublicacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/contenedor_gris"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <RelativeLayout
+                android:id="@+id/filaEncabezadoCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/btnBack"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentTop="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Regresar"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/flecha"
+                    app:tint="@color/color_primary" />
+
+                <ImageView
+                    android:id="@+id/imgIconoMedicamento"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginStart="4dp"
+                    android:layout_toEndOf="@id/btnBack"
+                    android:src="@drawable/medicamento" />
+
+                <TextView
+                    android:id="@+id/txtNombreMedicamento"
+                    style="@style/Texto.Oscuro.Negrita"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginStart="12dp"
+                    android:layout_toStartOf="@id/txtEstado"
+                    android:layout_toEndOf="@id/imgIconoMedicamento"
+                    android:text="Nombre del medicamento" />
+
+                <TextView
+                    android:id="@+id/txtRS"
+                    style="@style/Texto.Oscuro.Negrita"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/txtNombreMedicamento"
+                    android:layout_marginStart="12dp"
+                    android:layout_toEndOf="@id/imgIconoMedicamento"
+                    android:text="RS:" />
+
+                <TextView
+                    android:id="@+id/txtEstado"
+                    style="@style/Texto.Oscuro.Negrita.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentEnd="true"
+                    android:text="Solicitada" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/txtInfoUsuario"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Información del usuario" />
+
+            <TextView
+                android:id="@+id/txtNombreUsuario"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Nombre de usuario:" />
+
+            <TextView
+                android:id="@+id/txtNombreCompleto"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Nombre:" />
+
+            <TextView
+                android:id="@+id/txtEdad"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Edad:" />
+
+            <TextView
+                android:id="@+id/txtOng"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="ONG a la que puede acudir:" />
+
+            <TextView
+                android:id="@+id/txtRecetaLabel"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="Receta:" />
+
+            <ImageView
+                android:id="@+id/imgReceta"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginTop="6dp"
+                android:background="@color/color_placeholder"
+                android:contentDescription="Imagen de la receta"
+                android:scaleType="centerCrop" />
+
+            <Button
+                android:id="@+id/btnAceptar"
+                style="@style/Boton.Fondo.Oscuro"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginStart="25dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="25dp"
+                android:text="Aceptar" />
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

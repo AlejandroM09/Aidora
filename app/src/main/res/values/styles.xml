@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Texto" />
+
+    <style name="Texto.Claro">
+        <item name="android:textColor">@color/color_text_on_dark</item>
+        <item name="android:fontFamily">@font/baloo</item>
+    </style>
+
+    <style name="Texto.Claro.Negrita">
+        <item name="android:fontFamily">@font/baloo</item>
+    </style>
+
+    <style name="Texto.Claro.Negrita.Encabezado">
+        <item name="android:background">@color/color_primary</item>
+        <item name="android:padding">20dp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">@font/baloo</item>
+    </style>
+
+    <style name="Texto.Claro.Negrita.Nota">
+        <item name="android:background">@drawable/caja_roja</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="Texto.Oscuro">
+        <item name="android:textColor">@color/color_text_primary</item>
+    </style>
+
+    <style name="Texto.Oscuro.Negrita">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Texto.Oscuro.Negrita.Caja">
+        <item name="android:background">@drawable/contenedor_gris</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+
+    <style name="Texto.Oscuro.Negrita.Chip">
+        <item name="android:background">@drawable/caja_disponibilidad</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="Texto.Secundario">
+        <item name="android:textColor">@color/color_text_secondary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Boton" parent="Widget.Material3.Button" />
+
+    <style name="Boton.Neutro">
+        <item name="android:backgroundTint">@color/color_button_neutral</item>
+        <item name="android:textColor">@color/color_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Boton.Acento">
+        <item name="android:backgroundTint">@color/color_accent</item>
+        <item name="android:textColor">@color/color_primary</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="Boton.Secundario">
+        <item name="android:backgroundTint">@color/color_secondary</item>
+        <item name="android:textColor">@color/color_text_on_dark</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="Boton.Fondo">
+        <item name="backgroundTint">@null</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Boton.Fondo.Oscuro">
+        <item name="android:background">@drawable/caja_solicitar</item>
+        <item name="android:textColor">@color/color_text_on_dark</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Boton.Fondo.Gris">
+        <item name="android:background">@drawable/selector_fondo</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Boton.Fondo.Foto">
+        <item name="android:background">@drawable/caja_agregarfoto</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:textColor">@color/color_accent_blue</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Boton.Fondo.Registrar">
+        <item name="android:background">@drawable/caja_disponibilidad</item>
+        <item name="android:paddingLeft">30dp</item>
+        <item name="android:paddingRight">30dp</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+</resources>

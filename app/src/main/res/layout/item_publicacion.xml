@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/itemPublicacion"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/contenedor_gris"
+    android:clickable="true"
+    android:focusable="true"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/imgIconoMedicamento"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_centerVertical="true"
+        android:contentDescription="logo del medicamento"
+        android:src="@drawable/medicamento" />
+
+    <TextView
+        android:id="@+id/txtNombre"
+        style="@style/Texto.Oscuro.Negrita"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_toStartOf="@id/txtEstado"
+        android:layout_toEndOf="@id/imgIconoMedicamento"
+        android:ellipsize="end"
+        android:maxLines="1"
+        tools:text="Nombre del medicamento" />
+
+    <TextView
+        android:id="@+id/txtRS"
+        style="@style/Texto.Oscuro.Negrita"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/txtNombre"
+        android:layout_marginStart="12dp"
+        android:layout_toEndOf="@id/imgIconoMedicamento"
+        tools:text="RS:" />
+
+    <TextView
+        android:id="@+id/txtEstado"
+        style="@style/Texto.Oscuro.Negrita.Chip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        tools:text="Disponible" />
+</RelativeLayout>

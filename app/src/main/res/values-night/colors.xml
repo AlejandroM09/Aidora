@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="color_primary">#50CBE7</color>
+    <color name="color_primary_dark">#50CBE7</color>
+    <color name="nav_bar">@color/color_primary</color>
+    <color name="color_secondary">#E3F6FA</color>
+    <color name="color_accent_blue">#9E9EFF</color>
+    <color name="color_background">#121C22</color>
+    <color name="color_container_gray">#22323A</color>
+    <color name="color_container_stroke">#33FFFFFF</color>
+    <color name="color_selector_background">#22323A</color>
+    <color name="color_placeholder">#3A4B54</color>
+    <color name="color_button_neutral">#17323F</color>
+    <color name="nav_button_bg">#F2F6F8</color>
+    <color name="color_text_primary">#EAF1F3</color>
+    <color name="color_text_secondary">#A9B9BF</color>
+    <color name="color_text_on_dark">#0C1F27</color>
+    <color name="color_input_border">#7F949C</color>
+    <color name="color_alert_red">#F26D6D</color>
+    <color name="black">#FFEAF1F3</color>
+
+</resources>

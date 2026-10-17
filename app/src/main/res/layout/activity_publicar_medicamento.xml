@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/publicarMedicamento"
+    android:background="@color/color_background">
+
+    <RelativeLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="86dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/color_primary"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="42dp"
+            android:layout_height="41dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Regresar"
+            android:focusable="true"
+            android:padding="8dp"
+            android:src="@drawable/flecha"
+            app:tint="@color/color_text_on_dark" />
+
+        <TextView
+            android:id="@+id/txtTituloPublicar"
+            style="@style/Texto.Claro.Negrita.Encabezado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_toEndOf="@id/btnBack"
+            android:text="Publicar medicamento" />
+    </RelativeLayout>
+
+    <Button
+        android:id="@+id/btnPublicar"
+        style="@style/Boton.Fondo.Oscuro"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="24dp"
+        app:backgroundTint="@null"
+        android:text="Publicar"
+        android:textAllCaps="false"
+        android:textSize="16sp" />
+
+    <ScrollView
+        android:id="@+id/scrollPublicarMedicamento"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/btnPublicar"
+        android:layout_below="@id/topBar">
+
+        <LinearLayout
+            android:id="@+id/contenidoFormulario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtNombreLabel"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nombre del medicamento" />
+
+            <EditText
+                android:id="@+id/etNombre"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/caja_input"
+                android:inputType="text"
+                android:paddingHorizontal="12dp"
+                android:textSize="14sp"
+                android:hint="Ej. Paracetamol"/>
+            <TextView
+                android:id="@+id/txtLoteLabel"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Número de lote" />
+            <EditText
+                android:id="@+id/etLote"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/caja_input"
+                android:inputType="text"
+                android:hint="Ej. B23A45"
+                android:paddingHorizontal="12dp"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/txtCaducidadLabel"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fecha de caducidad" />
+
+            <EditText
+                android:id="@+id/etCaducidad"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/caja_input"
+                android:hint="DD/MM/AAAA"
+                android:textColorHint="@color/material_on_surface_disabled"
+                android:inputType="none"
+                android:paddingHorizontal="12dp"
+                android:textSize="14sp"
+                />
+
+            <TextView
+                android:id="@+id/txtRSLabel"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Código de Registro Sanitario(RS)" />
+
+            <EditText
+                android:id="@+id/etRS"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/caja_input"
+                android:inputType="text"
+                android:hint="Ej. 201M2004 SSA VI"
+                android:paddingHorizontal="12dp"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/txtNotaRS"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/Texto.Claro.Negrita.Nota"
+                android:layout_marginTop="20dp"
+                android:padding="16dp"
+                android:text="Nota: El RS está impreso en la caja del medicamento"
+                android:textSize="14sp" />
+            <Button
+                android:id="@+id/btnAgregarFoto"
+                style="@style/Boton.Fondo.Foto"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="20dp"
+                android:text="Agregar foto" />
+            <TextView
+                android:id="@+id/txtPuntoEncuentroLabel"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Punto de encuentro" />
+            <Spinner
+                android:id="@+id/spUbicacion"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:entries="@array/array_ubicaciones"/>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/crearCuenta"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_primary">
+
+
+    <ScrollView
+        android:id="@+id/scrollCrearCuenta"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:id="@+id/contenidoCrearCuenta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/imgLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="100dp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="25dp"
+                android:src="@drawable/logo" />
+
+            <TextView
+                android:id="@+id/txtAppTitle"
+                style="@style/Texto.Claro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/imgLogo"
+                android:layout_centerHorizontal="true"
+                android:text="Aidora"
+                android:textSize="32sp" />
+
+            <RelativeLayout
+                android:id="@+id/cardCrearCuenta"
+                android:layout_width="320dp"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/txtAppTitle"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/caja_crearcuenta"
+                android:paddingHorizontal="42dp"
+                android:paddingVertical="32dp"
+                android:paddingBottom="12dp">
+
+                <TextView
+                    android:id="@+id/txtCrearCuentaTitulo"
+                    style="@style/Texto.Claro.Negrita"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="24dp"
+                    android:text="Crear Cuenta"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/txtNombreLabel"
+                    style="@style/Texto.Claro.Negrita"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/txtCrearCuentaTitulo"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="4dp"
+                    android:text="Nombre completo"
+                    android:textSize="14sp"/>
+
+                <EditText
+                    android:id="@+id/etNombreCompleto"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_below="@id/txtNombreLabel"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/caja_etx"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:paddingHorizontal="16dp" />
+
+                <TextView
+                    android:id="@+id/txtEdadLabel"
+                    style="@style/Texto.Claro.Negrita"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/etNombreCompleto"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="4dp"
+                    android:text="Edad"
+                    android:textSize="14sp"/>
+
+                <EditText
+                    android:id="@+id/etEdad"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_below="@id/txtEdadLabel"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/caja_etx"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:paddingHorizontal="16dp" />
+
+                <TextView
+                    android:id="@+id/txtUsuarioLabel"
+                    style="@style/Texto.Claro.Negrita"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/etEdad"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="4dp"
+                    android:text="Nombre de usuario"
+                    android:textSize="14sp"/>
+
+                <EditText
+                    android:id="@+id/etUsuario"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_below="@id/txtUsuarioLabel"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/caja_etx"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:paddingHorizontal="16dp" />
+
+                <TextView
+                    android:id="@+id/txtPasswordLabel"
+                    style="@style/Texto.Claro.Negrita"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/etUsuario"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="4dp"
+                    android:text="Contraseña"
+                    android:textSize="14sp"/>
+
+                <EditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_below="@id/txtPasswordLabel"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/caja_etx"
+                    android:importantForAutofill="no"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="16dp" />
+
+                <Button
+                    android:id="@+id/btnEnviar"
+                    style="@style/Boton.Neutro"
+                    android:layout_width="98dp"
+                    android:layout_height="48dp"
+                    android:layout_below="@id/etPassword"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center"
+                    android:text="Crear" />
+
+                <TextView
+                    android:id="@+id/txtIniciarSesion"
+                    style="@style/Texto.Claro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/btnEnviar"
+                    android:layout_centerHorizontal="true"
+                    android:text="¿Ya tienes cuenta? Inicia sesión"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+    </ScrollView>
+</RelativeLayout>

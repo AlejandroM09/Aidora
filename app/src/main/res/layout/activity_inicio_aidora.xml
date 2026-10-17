@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout
+    android:id="@+id/layoutPrincipal"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_primary"
+    android:fillViewport="true"
+    android:padding="20dp">
+
+    <ScrollView
+        android:id="@+id/scrollInicio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:id="@+id/contenidoInicio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/imgLogo"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginTop="25dp"
+                android:src="@drawable/logo" />
+
+            <TextView
+                android:id="@+id/txtTitulo"
+                style="@style/Texto.Claro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/imgLogo"
+                android:text="Aidora"
+                android:textAlignment="center"
+                android:textSize="50sp"
+
+                />
+
+            <TextView
+                android:id="@+id/txtEslogan"
+                style="@style/Texto.Claro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/txtTitulo"
+                android:layout_marginTop="15dp"
+                android:text="Conecta con personas\nque tengan medicamento que tú\nnecesitas"
+                android:textAlignment="center"
+                android:textSize="17dp"
+                />
+
+            <Button
+                android:id="@+id/btnCrearCuenta"
+                style="@style/Boton.Acento"
+                android:layout_width="280dp"
+                android:layout_height="64dp"
+                android:layout_below="@id/txtEslogan"
+                android:layout_marginTop="230dp"
+                android:layout_centerHorizontal="true"
+                android:text="Crear cuenta"
+                />
+
+            <Button
+                android:id="@+id/btnIniciarSesion"
+                style="@style/Boton.Secundario"
+                android:layout_width="280dp"
+                android:layout_height="64dp"
+                android:layout_below="@id/btnCrearCuenta"
+                android:layout_marginTop="20dp"
+                android:layout_centerHorizontal="true"
+                android:text="Iniciar sesión"
+                />
+        </RelativeLayout>
+    </ScrollView>
+</RelativeLayout>
