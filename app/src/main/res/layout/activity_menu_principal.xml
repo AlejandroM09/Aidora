@@ -46,40 +46,51 @@
         android:layout_alignParentBottom="true" />
 
 
-    <LinearLayout
+    <FrameLayout
         android:id="@+id/selector"
         android:layout_width="match_parent"
         android:layout_height="66dp"
         android:layout_below="@id/topBar"
         android:layout_margin="16dp"
         android:background="@drawable/selector_fondo"
-        android:orientation="horizontal"
         android:padding="4dp">
 
-        <TextView
-            android:id="@+id/txtBuscar"
-            style="@style/Texto.Claro.Negrita"
+        <View
+            android:id="@+id/indicador"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/caja_solicitar"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="Buscar medicamento"
-            android:textSize="14sp" />
+            android:background="@drawable/caja_solicitar" />
 
-        <TextView
-            android:id="@+id/txtDonaciones"
-            style="@style/Texto.Oscuro.Negrita"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="Mis donaciones" />
-    </LinearLayout>
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtBuscar"
+                style="@style/Texto.Claro.Negrita"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Buscar medicamento"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/txtDonaciones"
+                style="@style/Texto.Claro.Negrita"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Mis donaciones"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </FrameLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMedicamentos"
