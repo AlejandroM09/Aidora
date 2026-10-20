@@ -9,7 +9,7 @@
     <RelativeLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="96dp"
         android:layout_alignParentTop="true"
         android:background="@color/color_primary"
         android:paddingHorizontal="16dp"
@@ -34,7 +34,8 @@
             android:layout_marginStart="0dp"
             android:layout_toEndOf="@id/btnBack"
             android:text="Aidora"
-            android:textSize="28sp" />
+            android:textSize="28sp"
+            />
     </RelativeLayout>
 
     <include
