@@ -131,13 +131,6 @@
                 android:layout_marginTop="8dp"
                 android:text="Edad:" />
 
-            <TextView
-                android:id="@+id/txtOng"
-                style="@style/Texto.Oscuro.Negrita"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="ONG a la que puede acudir:" />
 
             <TextView
                 android:id="@+id/txtRecetaLabel"
