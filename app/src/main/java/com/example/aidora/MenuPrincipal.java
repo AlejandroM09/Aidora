@@ -33,6 +33,14 @@ public class MenuPrincipal extends AppCompatActivity {
         });
 
         final TextView txtMisDonaciones = findViewById(R.id.txtDonaciones);
+        final TextView txtBuscar = findViewById(R.id.txtBuscar);
+
+        int desde = SelectorAnimado.SIN_ANIMACION;
+        if (savedInstanceState == null) {
+            desde = getIntent().getIntExtra(SelectorAnimado.EXTRA_DESDE, SelectorAnimado.SIN_ANIMACION);
+        }
+        SelectorAnimado.configurar(findViewById(R.id.selector), findViewById(R.id.indicador),
+                txtBuscar, txtMisDonaciones, SelectorAnimado.PESTANA_BUSCAR, desde);
         final ImageButton btnNavegadorPersonita = findViewById(R.id.nav_profile);
         final ImageButton btnAgregarDonacion = findViewById(R.id.nav_add);
         final ImageButton btnMisPublicaciones = findViewById(R.id.nav_requests);
@@ -69,7 +77,10 @@ public class MenuPrincipal extends AppCompatActivity {
             public void onClick(View view) {
 
                 Intent irMisDonaciones = new Intent(MenuPrincipal.this, MisDonaciones.class);
+                irMisDonaciones.putExtra(SelectorAnimado.EXTRA_DESDE, SelectorAnimado.PESTANA_BUSCAR);
                 startActivity(irMisDonaciones);
+                finish();
+                overridePendingTransition(0, 0);
 
             }
         });
