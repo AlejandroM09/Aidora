@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="array_ubicaciones">
-        <item>Hospital</item>
-        <item>ONG</item>
-        <item>Hospital</item>
-        <item>ONG</item>
+        <item>Farmacia DIF</item>
+        <item>CARDI</item>
+        <item>Banco Tapitas</item>
+        <item>Farmacia YZA</item>
     </string-array>
 
     <string-array name="array_parentescos">

@@ -6,16 +6,15 @@
 
         <item name="android:fontFamily">@font/baloo</item>
 
+
         <item name="colorPrimary">@color/color_primary</item>
         <item name="colorOnPrimary">@color/color_text_on_dark</item>
         <item name="colorPrimaryContainer">@color/color_container_gray</item>
         <item name="colorOnPrimaryContainer">@color/color_text_primary</item>
-
         <item name="colorSecondary">@color/color_accent</item>
         <item name="colorOnSecondary">@color/color_text_on_dark</item>
         <item name="colorSecondaryContainer">@color/color_container_gray</item>
         <item name="colorOnSecondaryContainer">@color/color_text_primary</item>
-
         <item name="android:colorBackground">@color/color_background</item>
         <item name="colorOnBackground">@color/color_text_primary</item>
         <item name="colorSurface">@color/color_background</item>
@@ -29,9 +28,5 @@
 
     <style name="Theme.VistasAidora" parent="Base.Theme.VistasAidora" />
 
-    <style name="Theme.Aidora.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/color_primary</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/logo_splash</item>
-        <item name="postSplashScreenTheme">@style/Theme.VistasAidora</item>
-    </style>
+
 </resources>

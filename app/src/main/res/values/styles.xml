@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    
+    <style name="SplashTheme" parent="Base.Theme.VistasAidora">
+        <item name="android:windowBackground">@drawable/splashscreen</item>
+    </style>
     <style name="Texto" />
 
     <style name="Texto.Claro">

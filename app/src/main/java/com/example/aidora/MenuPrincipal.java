@@ -89,6 +89,12 @@ public class MenuPrincipal extends AppCompatActivity {
         recyclerView =findViewById(R.id.rvMedicamentos);
         List<Publicacion> publicaciones = new ArrayList<>();
         publicaciones.add(new Publicacion("201M2004 SSA VI", "Parecetamol", "IJS3H00", "Disponible"));
+        publicaciones.add(new Publicacion("201M2004 SSA VI", "Ibuprofeno", "IJS3H00", "Disponible"));
+        publicaciones.add(new Publicacion("201M2004 SSA VI", "Insulina", "IJS3H00", "Disponible"));
+        publicaciones.add(new Publicacion("201M2004 SSA VI", "Metformia", "IJS3H00", "Disponible"));
+        publicaciones.add(new Publicacion("201M2004 SSA VI", "Losartán", "IJS3H00", "Disponible"));
+        publicaciones.add(new Publicacion("201M2004 SSA VI", "Amnlodipino", "IJS3H00", "Disponible"));
+        publicaciones.add(new Publicacion("201M2004 SSA VI", "Atorvastatina", "IJS3H00", "Disponible"));
 
         Adaptador adapter = new Adaptador(publicaciones);
 

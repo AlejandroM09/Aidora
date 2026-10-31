@@ -41,25 +41,11 @@
             android:text="Publicar medicamento" />
     </RelativeLayout>
 
-    <Button
-        android:id="@+id/btnPublicar"
-        style="@style/Boton.Fondo.Oscuro"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_alignParentBottom="true"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="24dp"
-        app:backgroundTint="@null"
-        android:text="Publicar"
-        android:textAllCaps="false"
-        android:textSize="16sp" />
 
     <ScrollView
         android:id="@+id/scrollPublicarMedicamento"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/btnPublicar"
         android:layout_below="@id/topBar">
 
         <LinearLayout
@@ -68,6 +54,42 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/imgFotoMedicamento"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/caja_etx"
+                android:contentDescription="Imagen del medicamento"
+                android:padding="8dp"
+                android:scaleType="centerCrop" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <Button
+                    android:id="@+id/btnTomarFoto"
+                    style="@style/Boton.Fondo.Oscuro"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:text="Tomar Foto"/>
+
+                <Button
+                    android:id="@+id/btnElegirGaleria"
+                    style="@style/Boton.Fondo.Oscuro"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="Elegir Galería"/>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/txtNombreLabel"
@@ -89,6 +111,7 @@
             <TextView
                 android:id="@+id/txtLoteLabel"
                 style="@style/Texto.Oscuro.Negrita"
+                android:layout_marginTop="15dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Número de lote" />
@@ -106,6 +129,7 @@
             <TextView
                 android:id="@+id/txtCaducidadLabel"
                 style="@style/Texto.Oscuro.Negrita"
+                android:layout_marginTop="15dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Fecha de caducidad" />
@@ -126,6 +150,7 @@
             <TextView
                 android:id="@+id/txtRSLabel"
                 style="@style/Texto.Oscuro.Negrita"
+                android:layout_marginTop="5dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Código de Registro Sanitario(RS)" />
@@ -149,13 +174,6 @@
                 android:padding="16dp"
                 android:text="Nota: El RS está impreso en la caja del medicamento"
                 android:textSize="14sp" />
-            <Button
-                android:id="@+id/btnAgregarFoto"
-                style="@style/Boton.Fondo.Foto"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="20dp"
-                android:text="Agregar foto" />
             <TextView
                 android:id="@+id/txtPuntoEncuentroLabel"
                 style="@style/Texto.Oscuro.Negrita"
@@ -169,6 +187,20 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="4dp"
                 android:entries="@array/array_ubicaciones"/>
+
+            <Button
+                android:id="@+id/btnPublicar"
+                style="@style/Boton.Fondo.Oscuro"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:layout_marginTop="15dp"
+                app:backgroundTint="@null"
+                android:text="Publicar"
+                android:textAllCaps="false"
+                android:textSize="16sp" />
         </LinearLayout>
     </ScrollView>
 </RelativeLayout>
