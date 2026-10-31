@@ -129,5 +129,4 @@ public class PublicarMedicamento extends AppCompatActivity {
             }
         }
     }
-
 }
