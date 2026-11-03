@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="86dp"
         android:layout_alignParentTop="true"
-        android:background="@color/color_primary"
+        android:background="@drawable/fondo_encabezado"
         android:paddingHorizontal="16dp"
         android:paddingVertical="10dp">
 
@@ -36,7 +36,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_toEndOf="@id/btnBack"
-            android:text="Detalles del medicamento" />
+            android:text="@string/txt_titulo_detalle_medicamento" />
     </RelativeLayout>
 
     <ScrollView
@@ -79,7 +79,7 @@
                     style="@style/Texto.Oscuro.Negrita"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nombre del medicamento" />
+                    android:text="@string/txt_nombre_medicamento" />
 
                 <TextView
                     android:id="@+id/txtDisponible"
@@ -104,7 +104,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:text="Registro sanitario" />
+                    android:text="@string/txt_registro_sanitario" />
 
                 <TextView
                     android:id="@+id/txtLoteLabel"
@@ -154,7 +154,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Fecha de caducidad" />
+                android:text="@string/txt_caducidad" />
 
             <TextView
                 android:id="@+id/txtFechaCaducidad"
@@ -173,7 +173,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Imagen" />
+                android:text="@string/txt_imagen" />
 
             <ImageView
                 android:id="@+id/imgMedicamento"

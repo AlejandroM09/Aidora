@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="86dp"
         android:layout_alignParentTop="true"
-        android:background="@color/color_primary"
+        android:background="@drawable/fondo_encabezado"
         android:paddingHorizontal="16dp"
         android:paddingVertical="10dp">
 
@@ -38,7 +38,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_toEndOf="@id/btnBack"
-            android:text="Editar perfil" />
+            android:text="@string/txt_editar_perfil" />
     </RelativeLayout>
 
     <Button
@@ -74,7 +74,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Nombre de usuario" />
+                android:text="@string/nombre_usuario" />
 
             <EditText
                 android:id="@+id/etUsuario"
@@ -94,7 +94,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Nueva contraseña" />
+                android:text="@string/txt_nueva_contraseña" />
 
             <EditText
                 android:id="@+id/etPassword"

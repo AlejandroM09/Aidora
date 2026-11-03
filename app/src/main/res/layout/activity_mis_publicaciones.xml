@@ -9,6 +9,7 @@
     <TextView
         android:id="@+id/txtTitulo"
         style="@style/Texto.Claro.Negrita.Encabezado"
+        android:background="@drawable/fondo_encabezado"
         android:layout_width="match_parent"
         android:layout_height="96dp"
         android:layout_alignParentTop="true"

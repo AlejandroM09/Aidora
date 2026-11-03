@@ -55,7 +55,7 @@
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
                     android:layout_marginBottom="24dp"
-                    android:text="Crear Cuenta"
+                    android:text="@string/txt_crear_cuenta"
                     android:textSize="20sp" />
 
                 <TextView
@@ -66,7 +66,7 @@
                     android:layout_below="@id/txtCrearCuentaTitulo"
                     android:layout_centerHorizontal="true"
                     android:layout_marginBottom="4dp"
-                    android:text="Nombre completo"
+                    android:text="@string/nombre_completo"
                     android:textSize="14sp"/>
 
                 <EditText
@@ -88,7 +88,7 @@
                     android:layout_below="@id/etNombreCompleto"
                     android:layout_centerHorizontal="true"
                     android:layout_marginBottom="4dp"
-                    android:text="Edad"
+                    android:text="@string/edad"
                     android:textSize="14sp"/>
 
                 <EditText
@@ -110,7 +110,7 @@
                     android:layout_below="@id/etEdad"
                     android:layout_centerHorizontal="true"
                     android:layout_marginBottom="4dp"
-                    android:text="Nombre de usuario"
+                    android:text="@string/nombre_usuario"
                     android:textSize="14sp"/>
 
                 <EditText
@@ -132,7 +132,7 @@
                     android:layout_below="@id/etUsuario"
                     android:layout_centerHorizontal="true"
                     android:layout_marginBottom="4dp"
-                    android:text="Contraseña"
+                    android:text="@string/contraseña"
                     android:textSize="14sp"/>
 
                 <EditText
@@ -155,7 +155,7 @@
                     android:layout_centerHorizontal="true"
                     android:layout_marginBottom="8dp"
                     android:gravity="center"
-                    android:text="Crear" />
+                    android:text="@string/crear" />
 
                 <TextView
                     android:id="@+id/txtIniciarSesion"
@@ -167,7 +167,6 @@
                     android:text="¿Ya tienes cuenta? Inicia sesión"
                     android:textSize="13sp" />
             </RelativeLayout>
-
         </RelativeLayout>
     </ScrollView>
 </RelativeLayout>

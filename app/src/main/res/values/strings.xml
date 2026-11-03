@@ -1,3 +1,24 @@
 <resources>
     <string name="app_name">Aidora</string>
+    <string name="txt_crear_cuenta">Create account</string>
+    <string name="nombre_completo">Full name</string>
+    <string name="edad">Age</string>
+    <string name="nombre_usuario">User name</string>
+    <string name="contraseña">Password</string>
+    <string name="crear">Create</string>
+    <string name="ya_tienes_cuenta">Do you already have an account? Log in</string>
+    <string name="txt_titulo_detalle_medicamento">Medication details</string>
+    <string name="txt_nombre_medicamento">Medication name</string>
+    <string name="btn_solicitar">Request</string>
+    <string name="img_icono_medicamento">Medication icon</string>
+    <string name="txt_disponible">Available</string>
+    <string name="txt_registro_sanitario">Sanitary registration</string>
+    <string name="txt_lote_corto">Batch</string>
+    <string name="txt_caducidad">Expiration date</string>
+    <string name="txt_formato_fecha">dd/mm/yyyy</string>
+    <string name="txt_imagen">Image</string>
+    <string name="txt_rs_ejemplo" translatable="false">RS-000000</string>
+    <string name="txt_editar_perfil">Edit profile</string>
+    <string name="txt_nueva_contraseña">New password</string>
+
 </resources>
