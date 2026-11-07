@@ -4,7 +4,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
+import android.widget.EditText;
+import com.example.aidora.Utilidades.Validaciones;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,15 +31,30 @@ public class CrearCuenta extends AppCompatActivity {
 
         final Button btnEnviar = findViewById(R.id.btnEnviar);
         final TextView txtCambiar = findViewById(R.id.txtIniciarSesion);
+        final EditText etNombreCompleto=findViewById(R.id.etNombreCompleto);
+        final EditText etEdad=findViewById(R.id.etEdad);
+        final EditText etUsuario=findViewById(R.id.etUsuario);
+        final EditText etPassword=findViewById(R.id.etPassword);
+
 
         btnEnviar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
 
+                boolean esValido = true;
+                esValido &= Validaciones.validarNombreCompleto(CrearCuenta.this, etNombreCompleto);
+                esValido &= Validaciones.validarEdad(CrearCuenta.this, etEdad, 18, 120);
+                esValido &= Validaciones.validarUsuario(CrearCuenta.this, etUsuario);
+                esValido &= Validaciones.validarContraseña(CrearCuenta.this, etPassword);
+
+                if (!esValido) return;
+
                 Intent irMenu = new Intent(CrearCuenta.this, MenuPrincipal.class);
                 startActivity(irMenu);
+
             }
         });
+
         txtCambiar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

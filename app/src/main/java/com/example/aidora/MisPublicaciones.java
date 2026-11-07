@@ -33,8 +33,6 @@ public class MisPublicaciones extends AppCompatActivity {
 
         final ImageButton btnNavegadorPersonita = findViewById(R.id.nav_profile);
         final ImageButton btnIrMenu = findViewById(R.id.nav_home);
-        final ImageButton btnMisPublicaciones = findViewById(R.id.nav_requests);
-
         btnNavegadorPersonita.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -50,15 +48,6 @@ public class MisPublicaciones extends AppCompatActivity {
 
                 Intent irMenu = new Intent(MisPublicaciones.this, MenuPrincipal.class);
                 startActivity(irMenu);
-            }
-        });
-
-        btnMisPublicaciones.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                Intent irMisPublicaciones = new Intent(MisPublicaciones.this, MisPublicaciones.class);
-                startActivity(irMisPublicaciones);
             }
         });
 

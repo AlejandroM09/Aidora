@@ -20,6 +20,11 @@
     <string name="txt_imagen">Imagen</string>
     <string name="txt_editar_perfil">Editar perfil</string>
     <string name="txt_nueva_contraseña">Nueva contraseña</string>
+    <string name="msg_campo_obligatorio">Este campo es obligatorio</string>
+    <string name="msg_nombre_invalido">Ingresa tu nombre completo (solo letras)</string>
+    <string name="msg_edad_invalida">Ingresa una edad válida (%1$d a %2$d)</string>
+    <string name="msg_usuario_invalido">Usa de 4 a 20 letras, números o guion bajo</string>
+    <string name="msg_password_invalida">Mínimo 8 caracteres, con letras y números</string>
 
 
 

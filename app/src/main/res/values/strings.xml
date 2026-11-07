@@ -20,5 +20,10 @@
     <string name="txt_rs_ejemplo" translatable="false">RS-000000</string>
     <string name="txt_editar_perfil">Edit profile</string>
     <string name="txt_nueva_contraseña">New password</string>
+    <string name="msg_campo_obligatorio">This field is required</string>
+    <string name="msg_nombre_invalido">Enter your full name (letters only)</string>
+    <string name="msg_edad_invalida">Enter a valid age (%1$d to %2$d)</string>
+    <string name="msg_usuario_invalido">Use 4 to 20 letters, numbers or underscores</string>
+    <string name="msg_password_invalida">At least 8 characters, with letters and numbers</string>
 
 </resources>
