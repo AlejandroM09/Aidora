@@ -30,6 +30,8 @@ public class SolicitudPublicacion extends AppCompatActivity {
         final ImageButton btnMisPublicaciones = findViewById(R.id.nav_requests);
         final ImageView btnRegresar = findViewById(R.id.btnBack);
 
+        SelectorFecha.configurar(this, findViewById(R.id.etFechaEntrega), R.string.txt_fecha_entrega);
+
         btnNavegadorPersonita.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

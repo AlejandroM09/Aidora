@@ -25,6 +25,9 @@
     <string name="msg_edad_invalida">Ingresa una edad válida (%1$d a %2$d)</string>
     <string name="msg_usuario_invalido">Usa de 4 a 20 letras, números o guion bajo</string>
     <string name="msg_password_invalida">Mínimo 8 caracteres, con letras y números</string>
+    <string name="txt_fecha_entrega">Fecha de entrega</string>
+    <string name="edt_fecha_entrega">Selecciona una fecha</string>
+    <string name="msg_fecha_entrega_pasada">La fecha de entrega no puede ser anterior a hoy</string>
 
 
 

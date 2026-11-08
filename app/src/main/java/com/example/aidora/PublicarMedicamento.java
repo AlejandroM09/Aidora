@@ -45,6 +45,8 @@ public class PublicarMedicamento extends AppCompatActivity {
         final Button btnElegirGleria=findViewById(R.id.btnElegirGaleria);
         imgFotoMedicamento=findViewById(R.id.imgFotoMedicamento);
 
+        SelectorFecha.configurar(this, findViewById(R.id.etCaducidad), R.string.txt_caducidad);
+
         btnRegresar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

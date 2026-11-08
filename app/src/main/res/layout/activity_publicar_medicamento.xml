@@ -140,12 +140,13 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/caja_input"
-                android:hint="DD/MM/AAAA"
-                android:textColorHint="@color/material_on_surface_disabled"
+                android:clickable="true"
+                android:cursorVisible="false"
+                android:focusable="false"
+                android:hint="@string/edt_fecha_entrega"
                 android:inputType="none"
                 android:paddingHorizontal="12dp"
-                android:textSize="14sp"
-                />
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/txtRSLabel"

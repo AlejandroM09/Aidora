@@ -3,6 +3,7 @@ package com.example.aidora;
 import android.os.Bundle;
 import android.content.Intent;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
@@ -11,14 +12,24 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.core.content.ContextCompat;
 
 import com.example.aidora.Adaptador.Adaptador;
 import com.example.aidora.Modelo.Publicacion;
+import com.example.aidora.R;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class MisPublicaciones extends AppCompatActivity {
+
+    private static final int TODAS=0;
+    private static final int ACTIVAS=1;
+    private static final int ENTREGADAS=2;
+
+    private final List<Publicacion> todas=new ArrayList<>();
+    private Adaptador adapter;
+    private Button btnTodas, btnActivas, btnEntregadas;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,7 +47,6 @@ public class MisPublicaciones extends AppCompatActivity {
         btnNavegadorPersonita.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 Intent irSesion = new Intent(MisPublicaciones.this, Sesion.class);
                 startActivity(irSesion);
             }
@@ -45,17 +55,23 @@ public class MisPublicaciones extends AppCompatActivity {
         btnIrMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 Intent irMenu = new Intent(MisPublicaciones.this, MenuPrincipal.class);
                 startActivity(irMenu);
             }
         });
 
-        RecyclerView recyclerView;
-        recyclerView =findViewById(R.id.rvPublicaciones);
-        List<Publicacion> publicaciones = new ArrayList<>();
-        publicaciones.add(new Publicacion("201M2004 SSA VI", "Parecetamol", "IJS3H00", "Disponible"));
-        Adaptador adapter = new Adaptador(publicaciones);
+        btnTodas = findViewById(R.id.btnTodas);
+        btnActivas = findViewById(R.id.btnActivas);
+        btnEntregadas = findViewById(R.id.btnEntregadas);
+
+        RecyclerView recyclerView =findViewById(R.id.rvPublicaciones);
+
+        todas.add(new Publicacion("201M2004 SSA VI","Paracetamol","IJS3H00",Publicacion.ESTADO_DISPONIBLE));
+        todas.add(new Publicacion("201M2004 SSA VI", "Ibuprofeno", "IJS3H00", Publicacion.ESTADO_SOLICITADO));
+        todas.add(new Publicacion("201M2004 SSA VI", "Insulina", "IJS3H00", Publicacion.ESTADO_PROCESO));
+        todas.add(new Publicacion("201M2004 SSA VI", "Metformina", "IJS3H00", Publicacion.ESTADO_ENTREGADO));
+
+        adapter=new Adaptador(new ArrayList<>());
 
         adapter.setOnItemClickListener(new Adaptador.OnItemClickListener() {
             @Override
@@ -66,5 +82,40 @@ public class MisPublicaciones extends AppCompatActivity {
         });
 
         recyclerView.setAdapter(adapter);
+
+        btnTodas.setOnClickListener(v -> filtrar(TODAS));
+        btnActivas.setOnClickListener(v -> filtrar(ACTIVAS));
+        btnEntregadas.setOnClickListener(v -> filtrar(ENTREGADAS));
+
+        filtrar(TODAS);
+    }
+    private void filtrar(int filtro) {
+        List<Publicacion> resultado = new ArrayList<>();
+        for (Publicacion p : todas) {
+            boolean mostrar;
+            switch (filtro) {
+                case ACTIVAS:
+                    mostrar = p.estaEnProceso();
+                    break;
+                case ENTREGADAS:
+                    mostrar = p.estaEntregada();
+                    break;
+                default:
+                    mostrar = p.estaPendiente();
+                    break;
+            }
+            if (mostrar) resultado.add(p);
+        }
+        adapter.actualizar(resultado);
+
+        pintarBoton(btnTodas, filtro == TODAS);
+        pintarBoton(btnActivas, filtro == ACTIVAS);
+        pintarBoton(btnEntregadas, filtro == ENTREGADAS);
+    }
+
+    private void pintarBoton(Button boton, boolean seleccionado) {
+        boton.setBackgroundResource(seleccionado ? R.drawable.caja_solicitar : R.drawable.selector_fondo);
+        boton.setTextColor(ContextCompat.getColor(this,
+                seleccionado ? R.color.color_text_on_dark : R.color.color_text_primary));
     }
 }

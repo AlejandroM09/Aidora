@@ -6,7 +6,7 @@
     <gradient
         android:type="linear"
         android:angle="270"
-        android:startColor="#B3FFFFFF"
+        android:startColor="@color/color_card_login_start"
         android:endColor="@color/color_accent" />
 
     <corners android:radius="63dp" />

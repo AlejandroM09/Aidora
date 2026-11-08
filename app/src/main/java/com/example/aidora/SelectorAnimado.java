@@ -15,12 +15,10 @@ public class SelectorAnimado {
     public static final int PESTANA_DONACIONES = 1;
     public static final int SIN_ANIMACION = -1;
 
-    public static void configurar(final View selector, final View indicador,
-                                  final TextView txtIzq, final TextView txtDer,
+    public static void configurar(final View selector, final View indicador, final TextView txtIzq, final TextView txtDer,
                                   final int actual, final int desde) {
         selector.post(() -> {
-            final int ancho = (selector.getWidth()
-                    - selector.getPaddingLeft() - selector.getPaddingRight()) / 2;
+            final int ancho = (selector.getWidth() - selector.getPaddingLeft() - selector.getPaddingRight()) / 2;
 
             indicador.getLayoutParams().width = ancho;
             indicador.requestLayout();

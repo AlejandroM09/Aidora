@@ -9,6 +9,11 @@ public class Publicacion {
     private String estado;
     private Date caduacidad;
 
+    public static final String ESTADO_DISPONIBLE="Disponible";
+    public static final String ESTADO_SOLICITADO="Solicitado";
+    public static final String ESTADO_PROCESO="En proceso";
+    public static final String ESTADO_ENTREGADO="Entregado";
+
     public Publicacion(String rs, String nombre, String lote, String estado) {
         this.rs = rs;
         this.nombre = nombre;
@@ -31,5 +36,21 @@ public class Publicacion {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    public boolean estaPendiente(){
+        return ESTADO_DISPONIBLE.equals(estado)||ESTADO_SOLICITADO.equals(estado);
+    }
+
+    public boolean estaEnProceso(){
+        return ESTADO_PROCESO.equals(estado);
+    }
+
+    public boolean estaEntregada(){
+        return ESTADO_ENTREGADO.equals(estado);
+    }
+
+    public boolean estaSolicitada() {
+        return ESTADO_SOLICITADO.equals(estado);
     }
 }

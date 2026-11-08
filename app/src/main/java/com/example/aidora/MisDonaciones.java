@@ -3,11 +3,13 @@ package com.example.aidora;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -20,6 +22,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MisDonaciones extends AppCompatActivity {
+
+    private static final int SOLICITADAS=0;
+    private static final int ACTIVAS=1;
+    private static final int ENTREGADAS=2;
+
+    private final List<Publicacion> todas=new ArrayList<>();
+    private Adaptador adapter;
+    private Button btnSolicitadas,btnActivas,btnEntregadas;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,11 +94,18 @@ public class MisDonaciones extends AppCompatActivity {
 
             }
         });
-        RecyclerView recyclerView;
-        recyclerView =findViewById(R.id.rvDonaciones);
-        List<Publicacion> publicaciones = new ArrayList<>();
-        publicaciones.add(new Publicacion("201M2004 SSA VI", "Parecetamol", "IJS3H00", "Solicitado"));
-        Adaptador adapter = new Adaptador(publicaciones);
+
+        btnSolicitadas=findViewById(R.id.btnSolicitadas);
+        btnActivas=findViewById(R.id.btnActivas);
+        btnEntregadas=findViewById(R.id.btnEntregadas);
+
+        RecyclerView recyclerView=findViewById(R.id.rvDonaciones);
+
+        todas.add(new Publicacion("201M2004 SSA VI", "Paracetamol", "IJS3H00", Publicacion.ESTADO_SOLICITADO));
+        todas.add(new Publicacion("201M2004 SSA VI", "Insulina", "IJS3H00", Publicacion.ESTADO_PROCESO));
+        todas.add(new Publicacion("201M2004 SSA VI", "Metformina", "IJS3H00", Publicacion.ESTADO_ENTREGADO));
+
+        adapter = new Adaptador(new ArrayList<>());
 
         adapter.setOnItemClickListener(new Adaptador.OnItemClickListener() {
             @Override
@@ -98,5 +115,41 @@ public class MisDonaciones extends AppCompatActivity {
             }
         });
         recyclerView.setAdapter(adapter);
+
+        btnSolicitadas.setOnClickListener(v -> filtrar(SOLICITADAS));
+        btnActivas.setOnClickListener(v -> filtrar(ACTIVAS));
+        btnEntregadas.setOnClickListener(v -> filtrar(ENTREGADAS));
+
+        filtrar(SOLICITADAS);
+    }
+
+    private void filtrar(int filtro) {
+        List<Publicacion> resultado = new ArrayList<>();
+        for (Publicacion p : todas) {
+            boolean mostrar;
+            switch (filtro) {
+                case ACTIVAS:
+                    mostrar = p.estaEnProceso();
+                    break;
+                case ENTREGADAS:
+                    mostrar = p.estaEntregada();
+                    break;
+                default:                       // SOLICITADAS
+                    mostrar = p.estaSolicitada();
+                    break;
+            }
+            if (mostrar) resultado.add(p);
+        }
+        adapter.actualizar(resultado);
+
+        pintarBoton(btnSolicitadas, filtro == SOLICITADAS);
+        pintarBoton(btnActivas, filtro == ACTIVAS);
+        pintarBoton(btnEntregadas, filtro == ENTREGADAS);
+    }
+
+    private void pintarBoton(Button boton, boolean seleccionado) {
+        boton.setBackgroundResource(seleccionado ? R.drawable.caja_solicitar : R.drawable.selector_fondo);
+        boton.setTextColor(ContextCompat.getColor(this,
+                seleccionado ? R.color.color_text_on_dark : R.color.color_text_primary));
     }
 }

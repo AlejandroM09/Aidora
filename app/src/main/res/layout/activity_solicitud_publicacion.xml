@@ -13,6 +13,7 @@
         android:layout_height="86dp"
         android:layout_alignParentTop="true"
         android:text="Mis publicaciones"
+        android:background="@drawable/fondo_encabezado"
         android:textSize="26sp"/>
 
     <include
@@ -132,22 +133,7 @@
                 android:text="Edad:" />
 
 
-            <TextView
-                android:id="@+id/txtRecetaLabel"
-                style="@style/Texto.Oscuro.Negrita"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:text="Receta:" />
 
-            <ImageView
-                android:id="@+id/imgReceta"
-                android:layout_width="match_parent"
-                android:layout_height="150dp"
-                android:layout_marginTop="6dp"
-                android:background="@color/color_placeholder"
-                android:contentDescription="Imagen de la receta"
-                android:scaleType="centerCrop" />
 
             <Button
                 android:id="@+id/btnAceptar"
@@ -158,6 +144,28 @@
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="25dp"
                 android:text="Aceptar" />
+
+            <TextView
+                android:id="@+id/txtFechaEntregaLabel"
+                style="@style/Texto.Oscuro.Negrita"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/txt_fecha_entrega" />
+
+            <EditText
+                android:id="@+id/etFechaEntrega"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/caja_input"
+                android:clickable="true"
+                android:cursorVisible="false"
+                android:focusable="false"
+                android:hint="@string/edt_fecha_entrega"
+                android:inputType="none"
+                android:paddingHorizontal="12dp"
+                android:textSize="14sp" />
         </LinearLayout>
     </ScrollView>
 </RelativeLayout>

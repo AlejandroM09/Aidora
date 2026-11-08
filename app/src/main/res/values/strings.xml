@@ -25,5 +25,8 @@
     <string name="msg_edad_invalida">Enter a valid age (%1$d to %2$d)</string>
     <string name="msg_usuario_invalido">Use 4 to 20 letters, numbers or underscores</string>
     <string name="msg_password_invalida">At least 8 characters, with letters and numbers</string>
+    <string name="txt_fecha_entrega">Delivery date</string>
+    <string name="edt_fecha_entrega">Select a date</string>
+    <string name="msg_fecha_entrega_pasada">The delivery date cannot be before today</string>
 
 </resources>
