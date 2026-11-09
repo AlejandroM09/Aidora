@@ -7,6 +7,7 @@ import android.provider.MediaStore;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -18,6 +19,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.example.aidora.Utilidades.Validaciones;
 
 import java.io.File;
 import java.io.IOException;
@@ -43,6 +46,10 @@ public class PublicarMedicamento extends AppCompatActivity {
         final Button btnPublicar = findViewById(R.id.btnPublicar);
         final Button btnTomarFoto=findViewById(R.id.btnTomarFoto);
         final Button btnElegirGleria=findViewById(R.id.btnElegirGaleria);
+        final EditText etNombre = findViewById(R.id.etNombre);
+        final EditText etLote=findViewById(R.id.etLote);
+        final EditText etRS=findViewById(R.id.etRS);
+
         imgFotoMedicamento=findViewById(R.id.imgFotoMedicamento);
 
         SelectorFecha.configurar(this, findViewById(R.id.etCaducidad), R.string.txt_caducidad);
@@ -55,9 +62,15 @@ public class PublicarMedicamento extends AppCompatActivity {
                 startActivity(irRegresar);
             }
         });
+
         btnPublicar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                boolean formularioValido=true;
+                formularioValido&= Validaciones.validarNombreMedicamento(PublicarMedicamento.this,etNombre);
+                formularioValido&=Validaciones.validarLote(PublicarMedicamento.this,etLote);
+                formularioValido&=Validaciones.validarRS(PublicarMedicamento.this,etRS);
+                if (!formularioValido)return;
 
                 Intent irMisPublicaciones = new Intent(PublicarMedicamento.this, MisPublicaciones.class);
                 startActivity(irMisPublicaciones);

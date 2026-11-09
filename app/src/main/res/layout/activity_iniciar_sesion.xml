@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:id="@+id/iniciarSesion"
     android:layout_height="match_parent"
-    android:background="@color/color_primary">
+    android:background="@color/color_inicio_fondo">
 
     <ScrollView
         android:id="@+id/scrollIniciarSesion"
@@ -27,7 +27,7 @@
 
             <TextView
                 android:id="@+id/txtAppTitle"
-                style="@style/Texto.Claro.Negrita"
+                style="@style/Texto.Inicio"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/imgLogo"
@@ -48,7 +48,7 @@
 
                 <TextView
                     android:id="@+id/txtLoginTitulo"
-                    style="@style/Texto.Claro.Negrita"
+                    style="@style/Texto.Inicio"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
@@ -58,7 +58,7 @@
 
                 <TextView
                     android:id="@+id/txtUsuarioLabel"
-                    style="@style/Texto.Claro.Negrita"
+                    style="@style/Texto.Inicio"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/txtLoginTitulo"
@@ -80,7 +80,7 @@
 
                 <TextView
                     android:id="@+id/txtPasswordLabel"
-                    style="@style/Texto.Claro.Negrita"
+                    style="@style/Texto.Inicio"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/etUsuario"
@@ -111,7 +111,7 @@
 
                 <TextView
                     android:id="@+id/txtRegistrarse"
-                    style="@style/Texto.Claro"
+                    style="@style/Texto.Inicio"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/btnLogin"

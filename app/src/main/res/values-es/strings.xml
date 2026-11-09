@@ -32,4 +32,8 @@
     <string name="btn_reportar_incidencia">Reportar incidencia</string>
     <string name="txt_solicitada">Solicitada</string>
     <string name="txt_en_proceso">En proceso</string>
+    <string name="msg_nombre_medicamento_invalido">Ingresa un nombre de medicamento válido</string>
+    <string name="msg_lote_invalido">Ingresa un lote válido (letras y números)</string>
+    <string name="msg_rs_invalido">Ingresa un RS válido</string>
+    <string name="msg_rs_no_publicable">Este tipo de medicamento no se puede publicar</string>
 </resources>

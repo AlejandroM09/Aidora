@@ -6,7 +6,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_primary"
+    android:background="@color/color_inicio_fondo"
     android:fillViewport="true"
     android:padding="20dp">
 
@@ -29,7 +29,7 @@
 
             <TextView
                 android:id="@+id/txtTitulo"
-                style="@style/Texto.Claro"
+                style="@style/Texto.Inicio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/imgLogo"
@@ -41,7 +41,7 @@
 
             <TextView
                 android:id="@+id/txtEslogan"
-                style="@style/Texto.Claro"
+                style="@style/Texto.Inicio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/txtTitulo"

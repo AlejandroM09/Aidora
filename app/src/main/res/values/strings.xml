@@ -32,4 +32,8 @@
     <string name="btn_reportar_incidencia">Report incident</string>
     <string name="txt_solicitada">Requested</string>
     <string name="txt_en_proceso">In progress</string>
+    <string name="msg_nombre_medicamento_invalido">Enter a valid medication name</string>
+    <string name="msg_lote_invalido">Enter a valid batch number (letters and numbers)</string>
+    <string name="msg_rs_invalido">Enter a valid RS, for example 201M2004 SSA VI</string>
+    <string name="msg_rs_no_publicable">This type of medication cannot be published</string>
 </resources>

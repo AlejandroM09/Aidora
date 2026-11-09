@@ -57,6 +57,11 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="Texto.Inicio">
+        <item name="android:textColor">@color/color_inicio_texto</item>
+        <item name="android:fontFamily">@font/baloo</item>
+    </style>
+
     <style name="Boton" parent="Widget.Material3.Button" />
 
     <style name="Boton.Neutro">

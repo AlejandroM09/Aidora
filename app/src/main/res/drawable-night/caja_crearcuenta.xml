@@ -6,8 +6,8 @@
     <gradient
         android:type="linear"
         android:angle="270"
-        android:startColor="#B3FFFFFF"
-        android:endColor="@color/color_accent" />
+        android:startColor="@color/color_cyan"
+        android:endColor="@color/color_card_crear_cuenta_end" />
 
     <corners android:radius="63dp" />
 

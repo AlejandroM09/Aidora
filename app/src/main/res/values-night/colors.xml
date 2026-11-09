@@ -2,6 +2,8 @@
 <resources>
 
     <color name="color_primary">#50CBE7</color>
+    <color name="color_inicio_fondo">#121C22</color>
+    <color name="color_inicio_texto">#EAF1F3</color>
     <color name="color_primary_dark">#50CBE7</color>
     <color name="nav_bar">@color/color_primary</color>
     <color name="color_secondary">#E3F6FA</color>

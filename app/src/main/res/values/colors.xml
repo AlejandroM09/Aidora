@@ -2,6 +2,8 @@
 <resources>
 
     <color name="color_primary">#224251</color>
+    <color name="color_inicio_fondo">#224251</color>
+    <color name="color_inicio_texto">#FFFFFF</color>
     <color name="color_primary_dark">#1B3A4B</color>
     <color name="color_secondary">#326279</color>
     <color name="color_accent">#3AC3B5</color>
