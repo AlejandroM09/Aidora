@@ -110,8 +110,14 @@ public class MisDonaciones extends AppCompatActivity {
         adapter.setOnItemClickListener(new Adaptador.OnItemClickListener() {
             @Override
             public void onItemClick(Publicacion p) {
-                Intent irDetalleSolicitada = new Intent(MisDonaciones.this, DetallePublicacionSolicitada.class);
-                startActivity(irDetalleSolicitada);
+                Intent intent;
+                if (p.estaEntregada()){
+                    intent=new Intent(MisDonaciones.this,DetallePublicacion.class);
+                }else {
+                    intent=new Intent(MisDonaciones.this,DetallePublicacionSolicitada.class);
+                }
+                intent.putExtra(DetallePublicacion.EXTRA_ESTADO,p.getEstado());
+                startActivity(intent);
             }
         });
         recyclerView.setAdapter(adapter);

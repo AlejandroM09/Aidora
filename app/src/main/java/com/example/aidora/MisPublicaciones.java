@@ -76,8 +76,15 @@ public class MisPublicaciones extends AppCompatActivity {
         adapter.setOnItemClickListener(new Adaptador.OnItemClickListener() {
             @Override
             public void onItemClick(Publicacion p) {
-                Intent irSolicitud = new Intent(MisPublicaciones.this, SolicitudPublicacion.class);
-                startActivity(irSolicitud);
+                Intent intent;
+                if (p.estaSolicitada()){
+                    intent=new Intent(MisPublicaciones.this, SolicitudPublicacion.class);
+                }else {
+                    intent=new Intent(MisPublicaciones.this,DetallePublicacion.class);
+                    intent.putExtra(DetallePublicacion.ES_PROPIA,true);
+                    intent.putExtra(DetallePublicacion.EXTRA_ESTADO,p.getEstado());
+                }
+                startActivity(intent);
             }
         });
 

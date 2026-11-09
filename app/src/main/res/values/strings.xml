@@ -28,5 +28,8 @@
     <string name="txt_fecha_entrega">Delivery date</string>
     <string name="edt_fecha_entrega">Select a date</string>
     <string name="msg_fecha_entrega_pasada">The delivery date cannot be before today</string>
-
+    <string name="txt_entregado">Delivered</string>
+    <string name="btn_reportar_incidencia">Report incident</string>
+    <string name="txt_solicitada">Requested</string>
+    <string name="txt_en_proceso">In progress</string>
 </resources>
