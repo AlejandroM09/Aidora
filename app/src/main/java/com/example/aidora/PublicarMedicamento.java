@@ -26,7 +26,6 @@ import java.io.File;
 import java.io.IOException;
 
 public class PublicarMedicamento extends AppCompatActivity {
-
     private static final int CODIGO_CAMARA=101;
     private static final int CODIGO_GALERIA=102;
     private ImageView imgFotoMedicamento;

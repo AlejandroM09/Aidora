@@ -36,4 +36,20 @@
     <string name="msg_lote_invalido">Enter a valid batch number (letters and numbers)</string>
     <string name="msg_rs_invalido">Enter a valid RS, for example 201M2004 SSA VI</string>
     <string name="msg_rs_no_publicable">This type of medication cannot be published</string>
+    <string name="txt_aceptar">Accept</string>
+    <string name="edt_hora_entrega">Select an hour</string>
+    <string name="txt_titulo_editar_perfil">Edit profile</string>
+    <string name="btn_guardar_cambios">Save changes</string>
+    <string name="txt_usuario_seccion">Username</string>
+    <string name="txt_usuario_ayuda">Leave it empty if you don\'t want to change it</string>
+    <string name="edt_usuario_nuevo">New username</string>
+    <string name="txt_password_seccion">Password</string>
+    <string name="txt_password_ayuda">Leave it empty if you don\'t want to change it</string>
+    <string name="edt_password_nueva">New password</string>
+    <string name="edt_password_confirmar">Confirm new password</string>
+    <string name="txt_punto_encuentro">Meeting point</string>
+    <string name="btn_ver_mapa">View on map</string>
+    <string name="msg_sin_mapa">No map app found</string>
+    <string name="msg_sin_ubicacion">Location not available</string>
+
 </resources>

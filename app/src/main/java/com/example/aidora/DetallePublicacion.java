@@ -70,14 +70,5 @@ public class DetallePublicacion extends AppCompatActivity {
                 }
             });
         }
-
-        btnRegresar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Class<?> destino=esPropia?MisPublicaciones.class:MenuPrincipal.class;
-                Intent irRegresar = new Intent(DetallePublicacion.this, MenuPrincipal.class);
-                startActivity(irRegresar);
-            }
-        });
     }
 }

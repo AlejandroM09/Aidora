@@ -117,6 +117,7 @@ public class MisDonaciones extends AppCompatActivity {
                     intent=new Intent(MisDonaciones.this,DetallePublicacionSolicitada.class);
                 }
                 intent.putExtra(DetallePublicacion.EXTRA_ESTADO,p.getEstado());
+                intent.putExtra(DetallePublicacionSolicitada.EXTRA_UBICACION, "CARDI");
                 startActivity(intent);
             }
         });

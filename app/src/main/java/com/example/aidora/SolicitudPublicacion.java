@@ -62,9 +62,7 @@ public class SolicitudPublicacion extends AppCompatActivity {
         btnRegresar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                Intent irMisPublicaciones = new Intent(SolicitudPublicacion.this, MisPublicaciones.class);
-                startActivity(irMisPublicaciones);
+                finish();
             }
         });
     }

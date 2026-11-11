@@ -36,4 +36,19 @@
     <string name="msg_lote_invalido">Ingresa un lote válido (letras y números)</string>
     <string name="msg_rs_invalido">Ingresa un RS válido</string>
     <string name="msg_rs_no_publicable">Este tipo de medicamento no se puede publicar</string>
+    <string name="txt_aceptar">Aceptar</string>
+    <string name="edt_hora_entrega">Selecciona una hora</string>
+    <string name="txt_titulo_editar_perfil">Editar perfil</string>
+    <string name="btn_guardar_cambios">Guardar cambios</string>
+    <string name="txt_usuario_seccion">Nombre de usuario</string>
+    <string name="txt_usuario_ayuda">Déjalo vacío si no quieres cambiarlo</string>
+    <string name="edt_usuario_nuevo">Nuevo nombre de usuario</string>
+    <string name="txt_password_seccion">Contraseña</string>
+    <string name="txt_password_ayuda">Déjala vacía si no quieres cambiarla</string>
+    <string name="edt_password_nueva">Nueva contraseña</string>
+    <string name="edt_password_confirmar">Confirmar nueva contraseña</string>
+    <string name="txt_punto_encuentro">Punto de encuentro</string>
+    <string name="btn_ver_mapa">Ver en mapa</string>
+    <string name="msg_sin_mapa">No se encontró una aplicación de mapas</string>
+    <string name="msg_sin_ubicacion">Ubicación no disponible</string>
 </resources>

@@ -24,7 +24,7 @@
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
-            android:contentDescription="Regresar"
+            android:contentDescription="img_regresar"
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/flecha"
@@ -38,7 +38,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_toEndOf="@id/btnBack"
-            android:text="@string/txt_editar_perfil" />
+            android:text="@string/txt_titulo_editar_perfil" />
     </RelativeLayout>
 
     <Button
@@ -50,7 +50,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="24dp"
-        android:text="Guardar cambios"
+        android:text="@string/btn_guardar_cambios"
         android:textSize="16sp" />
 
     <ScrollView
@@ -68,60 +68,77 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- BLOQUE 1: nombre de usuario (opcional) -->
             <TextView
                 android:id="@+id/txtUsuarioLabel"
                 style="@style/Texto.Oscuro.Negrita"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/nombre_usuario" />
+                android:layout_marginTop="8dp"
+                android:text="@string/txt_usuario_seccion"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txtUsuarioAyuda"
+                style="@style/Texto.Secundario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/txt_usuario_ayuda"
+                android:textSize="12sp"
+                android:textStyle="normal" />
 
             <EditText
                 android:id="@+id/etUsuario"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/caja_input"
-                android:hint="Ej. maria_lopez"
+                android:hint="@string/edt_usuario_nuevo"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:paddingHorizontal="12dp"
                 android:textSize="14sp" />
 
+            <!-- BLOQUE 2: contraseña (opcional) -->
             <TextView
                 android:id="@+id/txtPasswordLabel"
                 style="@style/Texto.Oscuro.Negrita"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/txt_nueva_contraseña" />
+                android:layout_marginTop="32dp"
+                android:text="@string/txt_password_seccion"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txtPasswordAyuda"
+                style="@style/Texto.Secundario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/txt_password_ayuda"
+                android:textSize="12sp"
+                android:textStyle="normal" />
 
             <EditText
                 android:id="@+id/etPassword"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/caja_input"
-                android:hint="Déjala vacía para conservar la actual"
+                android:hint="@string/edt_password_nueva"
                 android:importantForAutofill="no"
                 android:inputType="textPassword"
                 android:paddingHorizontal="12dp"
                 android:textSize="14sp" />
 
-            <TextView
-                android:id="@+id/txtConfirmarLabel"
-                style="@style/Texto.Oscuro.Negrita"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Confirmar contraseña" />
-
             <EditText
                 android:id="@+id/etConfirmarPassword"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/caja_input"
+                android:hint="@string/edt_password_confirmar"
                 android:importantForAutofill="no"
                 android:inputType="textPassword"
                 android:paddingHorizontal="12dp"
