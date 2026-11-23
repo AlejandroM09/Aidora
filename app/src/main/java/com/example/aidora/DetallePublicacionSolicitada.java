@@ -13,7 +13,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.aidora.Modelo.Publicacion;
 import android.widget.Button;
-import com.example.aidora.Modelo.PuntoEncuentro;
+import com.example.aidora.Modelo.PuntoEntrega;
 import com.example.aidora.Utilidades.Mapa;
 import com.example.aidora.Utilidades.PuntosEncuentros;
 
@@ -37,10 +37,10 @@ public class DetallePublicacionSolicitada extends AppCompatActivity {
         final Button btnVerMapa = findViewById(R.id.btnVerEnMapa);
 
         String nombreUbicacion = getIntent().getStringExtra(EXTRA_UBICACION);
-        final PuntoEncuentro punto = PuntosEncuentros.buscarPorNombre(nombreUbicacion);
+        final PuntoEntrega punto = PuntosEncuentros.buscarPorNombre(nombreUbicacion);
 
         if (punto != null) {
-            txtPuntoEncuentro.setText(punto.getNombre());
+            txtPuntoEncuentro.setText(punto.getNombrePunto());
         }
 
         btnVerMapa.setOnClickListener(new View.OnClickListener() {

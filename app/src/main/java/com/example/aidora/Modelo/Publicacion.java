@@ -7,18 +7,21 @@ public class Publicacion {
     private String nombre;
     private String lote;
     private String estado;
-    private Date caduacidad;
+    private Date caducidad;
+    private String puntoEntrega;
 
     public static final String ESTADO_DISPONIBLE="Disponible";
     public static final String ESTADO_SOLICITADO="Solicitado";
     public static final String ESTADO_PROCESO="En proceso";
     public static final String ESTADO_ENTREGADO="Entregado";
 
-    public Publicacion(String rs, String nombre, String lote, String estado) {
+
+    public Publicacion(String rs, String nombre, String lote, String estado, Date caducidad) {
         this.rs = rs;
         this.nombre = nombre;
         this.lote = lote;
         this.estado = estado;
+        this.caducidad = caducidad;
     }
     public String getRs() {
         return rs;
@@ -29,9 +32,14 @@ public class Publicacion {
     public String getLote() {
         return lote;
     }
-
     public String getEstado() {
         return estado;
+    }
+    public Date getCaducidad(){ return caducidad; }
+    public String getPuntoEntrega(){ return puntoEntrega; }
+
+    public void setPuntoEntrega(String puntoEntrega) {
+        this.puntoEntrega = puntoEntrega;
     }
 
     public void setEstado(String estado) {

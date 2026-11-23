@@ -6,12 +6,12 @@ import android.content.Intent;
 import android.net.Uri;
 import android.widget.Toast;
 
-import com.example.aidora.Modelo.PuntoEncuentro;
+import com.example.aidora.Modelo.PuntoEntrega;
 import com.example.aidora.R;
 public class Mapa {
     private Mapa() { }
 
-    public static void abrir(Context c, PuntoEncuentro punto) {
+    public static void abrir(Context c, PuntoEntrega punto) {
         if (punto == null) {
             Toast.makeText(c, c.getString(R.string.msg_sin_ubicacion), Toast.LENGTH_SHORT).show();
             return;

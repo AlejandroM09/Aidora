@@ -1,17 +1,17 @@
 package com.example.aidora.Utilidades;
-import com.example.aidora.Modelo.PuntoEncuentro;
+import com.example.aidora.Modelo.PuntoEntrega;
 public class PuntosEncuentros {
     private PuntosEncuentros() { }
 
-    public static final PuntoEncuentro FARMACIA_DIF  = new PuntoEncuentro("Farmacia DIF",  "Farmacia DIF, Calle ..., Colonia ..., Ciudad");
-    public static final PuntoEncuentro CARDI         = new PuntoEncuentro("CARDI",         "CARDI, Calle ..., Colonia ..., Ciudad");
-    public static final PuntoEncuentro BANCO_TAPITAS = new PuntoEncuentro("Banco Tapitas", "Banco Tapitas, Calle ..., Colonia ..., Ciudad");
-    public static final PuntoEncuentro FARMACIA_YZA  = new PuntoEncuentro("Farmacia YZA",  "Farmacia YZA, Calle ..., Colonia ..., Ciudad");
+    public static final PuntoEntrega FARMACIA_DIF  = new PuntoEntrega("Farmacia DIF",  "Farmacia DIF, Calle ..., Colonia ..., Ciudad");
+    public static final PuntoEntrega CARDI         = new PuntoEntrega("CARDI",         "CARDI, Calle ..., Colonia ..., Ciudad");
+    public static final PuntoEntrega BANCO_TAPITAS = new PuntoEntrega("Banco Tapitas", "Banco Tapitas, Calle ..., Colonia ..., Ciudad");
+    public static final PuntoEntrega FARMACIA_YZA  = new PuntoEntrega("Farmacia YZA",  "Farmacia YZA, Calle ..., Colonia ..., Ciudad");
 
-    private static final PuntoEncuentro[] TODOS = { FARMACIA_DIF, CARDI, BANCO_TAPITAS, FARMACIA_YZA };
+    private static final PuntoEntrega[] TODOS = { FARMACIA_DIF, CARDI, BANCO_TAPITAS, FARMACIA_YZA };
 
-    public static PuntoEncuentro buscarPorNombre(String nombre) {
-        for (PuntoEncuentro p : TODOS) {
+    public static PuntoEntrega buscarPorNombre(String nombre) {
+        for (PuntoEntrega p : TODOS) {
             if (p.getNombre().equals(nombre)) {
                 return p;
             }
