@@ -210,6 +210,16 @@
                     android:layout_height="48dp"
                     android:layout_marginTop="20dp"
                     android:text="Agregar foto" />
+
+                <ImageView
+                    android:id="@+id/imgFotoMedicamento"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="#E0E0E0"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="Vista previa de foto"/>
+
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

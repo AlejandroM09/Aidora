@@ -55,12 +55,6 @@
         android:background="@drawable/selector_fondo"
         android:padding="4dp">
 
-        <View
-            android:id="@+id/indicador"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="@drawable/caja_solicitar" />
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -76,6 +70,8 @@
                 android:focusable="true"
                 android:gravity="center"
                 android:text="Buscar medicamento"
+                android:background="@drawable/caja_solicitar"
+                android:textColor="@color/color_text_on_dark"
                 android:textSize="14sp" />
 
             <TextView
@@ -88,6 +84,7 @@
                 android:focusable="true"
                 android:gravity="center"
                 android:text="Mis donaciones"
+                android:textColor="@color/color_text_primary"
                 android:textSize="14sp" />
         </LinearLayout>
     </FrameLayout>

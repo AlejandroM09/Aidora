@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.IntentCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -27,8 +28,7 @@ import com.example.aidora.Utilidades.SesionUsuario;
 public class DetallePublicacion extends AppCompatActivity {
 
     public static final String ES_PROPIA="ES_PROPIA";
-    public static final String EXTRA_ESTADO="EXTRA_ESTADO";
-    public static final String EXTRA_ID_PUBLICACION = "EXTRA_ID_PUBLICACION";
+    public static final String EXTRA_PUBLICACION = "EXTRA_PUBLICACION";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,8 +55,7 @@ public class DetallePublicacion extends AppCompatActivity {
         });
 
         final int idUsuario = SesionUsuario.obtenerId(this);
-        final int idPublicacion = getIntent().getIntExtra(EXTRA_ID_PUBLICACION, -1);
-        final Publicacion pub = new PublicacionDAO(this).obtenerPorId(idPublicacion);
+        final Publicacion pub = IntentCompat.getParcelableExtra(getIntent(), EXTRA_PUBLICACION, Publicacion.class);
 
         if(pub == null){
             Toast.makeText(this, R.string.msg_publicacion_no_encontrada, Toast.LENGTH_SHORT).show();
@@ -64,11 +63,12 @@ public class DetallePublicacion extends AppCompatActivity {
             return;
         }
 
+        final int idPublicacion = pub.getIdPublicacion();
         DetalleVista.llenar(this, pub);
 
         final boolean esPropia=getIntent().getBooleanExtra(ES_PROPIA,false) || pub.getIdUsuario() == idUsuario;
-        final String estado=getIntent().getStringExtra(EXTRA_ESTADO);
-        final boolean entregada=Publicacion.ESTADO_ENTREGADO.equals(estado);
+        final String estado=pub.getEstado();
+        final boolean entregada=pub.estaEntregada();
 
 
         txtEstado.setText(DetalleVista.textoEstado(estado));
@@ -88,7 +88,7 @@ public class DetallePublicacion extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     Intent irReporte = new Intent(DetallePublicacion.this, ReporteIncidencia.class);
-                    irReporte.putExtra(EXTRA_ID_PUBLICACION, idPublicacion);
+                    irReporte.putExtra(EXTRA_PUBLICACION, pub);
                     startActivity(irReporte);
                 }
             });

@@ -178,12 +178,11 @@
             <ImageView
                 android:id="@+id/imgMedicamento"
                 android:layout_width="match_parent"
-                android:layout_height="116dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/caja_etx"
-                android:contentDescription="Imagen del medicamento"
-                android:padding="8dp"
-                android:scaleType="centerCrop" />
+                android:layout_height="200dp"
+                android:layout_marginBottom="16dp"
+                android:background="#E0E0E0"
+                android:scaleType="centerCrop"
+                android:contentDescription="Vista previa de foto"/>
 
             <TextView
                 android:id="@+id/txtPuntoEncuentroLabel"

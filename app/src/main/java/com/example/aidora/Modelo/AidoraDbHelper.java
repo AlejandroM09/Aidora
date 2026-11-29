@@ -113,7 +113,7 @@ public class AidoraDbHelper extends SQLiteOpenHelper {
             COLUMN_NOMBRE_PUNTO + " TEXT NOT NULL, " +
             COLUMN_DIRECCION + " TEXT NOT NULL, " +
             COLUMN_TIPO + " TEXT NOT NULL CHECK(" + COLUMN_TIPO + " IN ('Hospital', 'ONG', 'Centro Comunitario')), " +
-            COLUMN_ACTIVO + " BOOLEAN NOT NULL DEFAULT true, " +
+            COLUMN_ACTIVO + " INTEGER NOT NULL DEFAULT 1, " +
             COLUMN_FECHA_ENTREGA + " DATE, " +
             "FOREIGN KEY (" + COLUMN_ID3 + ") REFERENCES administrador(" + COLUMN_ID3 + "));";
 
@@ -147,7 +147,7 @@ public class AidoraDbHelper extends SQLiteOpenHelper {
             COLUMN_CORREO + " TEXT NOT NULL UNIQUE, " +
             COLUMN_EDAD + " INTEGER NOT NULL, " +
             COLUMN_CONTRASENA + " TEXT NOT NULL, " +
-            COLUMN_ACTIVO + " BOOLEAN NOT NULL DEFAULT true); ";
+            COLUMN_ACTIVO + " INTEGER NOT NULL DEFAULT 1); ";
 
     public static final String SQL_CREATE_TABLE11 = "CREATE TABLE " + TABLE_NAME11 + " (" +
             COLUMN_ID11 + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -177,7 +177,7 @@ public class AidoraDbHelper extends SQLiteOpenHelper {
     }
 
     private void sembrarPuntosEntrega(SQLiteDatabase db){
-        String[][] puntos = {{"Farmacia DIF",  "Farmacia DIF, Xochicalco 1000, Sta Cruz Atoyac, Benito Juárez, 03310 Ciudad de México, CDMX"},
+        String[][] puntos = {{"Farmacia DIF",  "Farmacia DIF, Xochicalco 1000, Sta Cruz Atoyac, Benito Juárez, 03310 Ciudad de México, CDMX", "Centro Comunitario"},
                 {"CARDI", "CARDI, C. Dr. Lucio 244, Doctores, Cuauhtémoc, 06720 Ciudad de México, CDMX", "Centro Comunitario"},
                 {"Banco Tapitas", "Banco de Tapitas A.C., Playa Pichilingue 31, Militar Marte, Iztacalco, 08830 Ciudad de México, CDMX", "ONG"},
         };

@@ -4,7 +4,6 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -15,14 +14,16 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.IntentCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
 
-
+import com.example.aidora.Modelo.Publicacion;
 import com.example.aidora.Modelo.ReporteDAO;
 import com.example.aidora.Utilidades.Imagenes;
 import com.example.aidora.Utilidades.SesionUsuario;
@@ -32,12 +33,25 @@ import java.io.IOException;
 
 public class ReporteIncidencia extends AppCompatActivity {
 
-    private static final int CODIGO_CAMARA = 201;
-    private static final int CODIGO_GALERIA = 202;
+    private static final String ESTADO_URI_EVIDENCIA = "uri_evidencia";
+    private static final String ESTADO_URI_PENDIENTE = "uri_pendiente";
 
     private Uri uriEvidencia;
+    private Uri uriPendiente;
     private boolean evidenciaLista = false;
     private Button btnAgregarFoto;
+    private ImageView imgEvidencia;
+
+    private final ActivityResultLauncher<Uri> lanzadorCamara =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), exito -> {
+                if (exito && uriPendiente != null) {
+                    uriEvidencia = uriPendiente;
+                    marcarEvidenciaLista();
+                }
+                uriPendiente = null;
+            });
+
+
 
 
     @Override
@@ -57,8 +71,22 @@ public class ReporteIncidencia extends AppCompatActivity {
         final RadioGroup rgMotivo = findViewById(R.id.rgMotivo);
         final EditText etOtroMotivo = findViewById(R.id.etOtroMotivo);
         btnAgregarFoto = findViewById(R.id.btnAgregarFoto);
+        imgEvidencia = findViewById(R.id.imgFotoMedicamento);
 
-        final int idPublicacion = getIntent().getIntExtra(DetallePublicacion.EXTRA_ID_PUBLICACION, -1);
+        final Publicacion pub = IntentCompat.getParcelableExtra(getIntent(), DetallePublicacion.EXTRA_PUBLICACION, Publicacion.class);
+        if (pub == null) {
+            Toast.makeText(this, R.string.msg_publicacion_no_encontrada, Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        final int idPublicacion = pub.getIdPublicacion();
+
+        if (savedInstanceState != null) {
+            uriEvidencia = savedInstanceState.getParcelable(ESTADO_URI_EVIDENCIA);
+            uriPendiente = savedInstanceState.getParcelable(ESTADO_URI_PENDIENTE);
+            if (uriEvidencia != null) marcarEvidenciaLista();
+        }
 
         btnBack.setOnClickListener( new View.OnClickListener(){
             @Override
@@ -70,14 +98,7 @@ public class ReporteIncidencia extends AppCompatActivity {
         btnAgregarFoto.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                new AlertDialog.Builder(ReporteIncidencia.this)
-                        .setItems(new CharSequence[]{
-                                getString(R.string.btn_tomar_foto),
-                                getString(R.string.btn_elegir_galeria)
-                        }, (dialogo, opcion) -> {
-                            if (opcion == 0) tomarFoto(); else elegirDeGaleria();
-                        })
-                        .show();
+                tomarFoto();
             }
         });
 
@@ -135,53 +156,35 @@ public class ReporteIncidencia extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putParcelable(ESTADO_URI_EVIDENCIA, uriEvidencia);
+        outState.putParcelable(ESTADO_URI_PENDIENTE, uriPendiente);
+    }
+
+    private void marcarEvidenciaLista() {
+        evidenciaLista = true;
+        imgEvidencia.setImageURI(null);
+        imgEvidencia.setImageURI(uriEvidencia);
+    }
+
     private void tomarFoto() {
         try {
             File carpeta = new File(getCacheDir(), "imagenes");
             if (!carpeta.exists()) {
-                carpeta.mkdir();
+                carpeta.mkdirs();
             }
             File archivo = File.createTempFile("evidencia_", ".jpg", carpeta);
 
-            uriEvidencia = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", archivo);
+            uriPendiente = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", archivo);
 
-            Intent intentCamara = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-            intentCamara.putExtra(MediaStore.EXTRA_OUTPUT, uriEvidencia);
-            intentCamara.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                    | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-            startActivityForResult(intentCamara, CODIGO_CAMARA);
+            lanzadorCamara.launch(uriPendiente);
         } catch (IOException e) {
             Toast.makeText(this, "Error al crear el archivo de imagen", Toast.LENGTH_SHORT).show();
         } catch (ActivityNotFoundException e) {
+            uriPendiente = null;
             Toast.makeText(this, "No se encontró una aplicación de cámara", Toast.LENGTH_SHORT).show();
         }
-    }
-
-    private void elegirDeGaleria() {
-        try {
-            Intent intentGaleria = new Intent(Intent.ACTION_GET_CONTENT);
-            intentGaleria.setType("image/*");
-            intentGaleria.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(intentGaleria, CODIGO_GALERIA);
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "No se encontró una aplicación de galería", Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        if (resultCode != RESULT_OK) return;
-
-        if (requestCode == CODIGO_CAMARA) {
-            evidenciaLista = true;
-        } else if (requestCode == CODIGO_GALERIA && data != null && data.getData() != null) {
-            uriEvidencia = data.getData();
-            evidenciaLista = true;
-        }
-
-        if (evidenciaLista) btnAgregarFoto.setText(R.string.txt_foto_agregada);
     }
 }

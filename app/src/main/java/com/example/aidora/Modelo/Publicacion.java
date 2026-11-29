@@ -1,8 +1,13 @@
 package com.example.aidora.Modelo;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import androidx.annotation.NonNull;
+
 import java.util.Date;
 
-public class Publicacion {
+public class Publicacion implements Parcelable {
     private String rs;
     private String nombre;
     private String lote;
@@ -29,6 +34,35 @@ public class Publicacion {
         this.estado = estado;
         this.caducidad = caducidad;
     }
+
+    protected Publicacion(Parcel in) {
+        rs = in.readString();
+        nombre = in.readString();
+        lote = in.readString();
+        estado = in.readString();
+        long fecha = in.readLong();
+        caducidad = (fecha == -1) ? null : new Date(fecha);
+        puntoEntrega = in.readString();
+        idPublicacion = in.readInt();
+        idUsuario = in.readInt();
+        idSolicitud = in.readInt();
+        idPunto = in.readInt();
+        cantidad = in.readInt();
+        imagen = in.readString();
+    }
+
+    public static final Creator<Publicacion> CREATOR = new Creator<Publicacion>() {
+        @Override
+        public Publicacion createFromParcel(Parcel in) {
+            return new Publicacion(in);
+        }
+
+        @Override
+        public Publicacion[] newArray(int size) {
+            return new Publicacion[size];
+        }
+    };
+
     public String getRs() {
         return rs;
     }
@@ -134,5 +168,26 @@ public class Publicacion {
 
     public void setImagen(String imagen) {
         this.imagen = imagen;
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(@NonNull Parcel dest, int flags) {
+        dest.writeString(rs);
+        dest.writeString(nombre);
+        dest.writeString(lote);
+        dest.writeString(estado);
+        dest.writeLong(caducidad == null ? -1 : caducidad.getTime());
+        dest.writeString(puntoEntrega);
+        dest.writeInt(idPublicacion);
+        dest.writeInt(idUsuario);
+        dest.writeInt(idSolicitud);
+        dest.writeInt(idPunto);
+        dest.writeInt(cantidad);
+        dest.writeString(imagen);
     }
 }

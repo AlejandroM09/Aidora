@@ -80,9 +80,9 @@ public class MisPublicaciones extends AppCompatActivity {
                 }else {
                     intent=new Intent(MisPublicaciones.this,DetallePublicacion.class);
                     intent.putExtra(DetallePublicacion.ES_PROPIA,true);
-                    intent.putExtra(DetallePublicacion.EXTRA_ESTADO,p.getEstado());
+
                 }
-                intent.putExtra(DetallePublicacion.EXTRA_ID_PUBLICACION, p.getIdPublicacion());
+                intent.putExtra(DetallePublicacion.EXTRA_PUBLICACION, p);
                 startActivity(intent);
 
             }

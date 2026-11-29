@@ -2,6 +2,7 @@ package com.example.aidora;
 
 import android.os.Bundle;
 
+import androidx.core.content.IntentCompat;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -15,7 +16,6 @@ import android.widget.Toast;
 import android.content.Intent;
 
 import com.example.aidora.Modelo.Publicacion;
-import com.example.aidora.Modelo.PublicacionDAO;
 import com.example.aidora.Modelo.SolicitudDAO;
 import com.example.aidora.Utilidades.DetalleVista;
 import com.example.aidora.Utilidades.SesionUsuario;
@@ -44,16 +44,15 @@ public class MarcarEntregado extends AppCompatActivity {
             }
         });
 
-        final int idPublicacion = getIntent().getIntExtra(DetallePublicacion.EXTRA_ID_PUBLICACION, -1);
-        final int idSolicitud = getIntent().getIntExtra(DetallePublicacionSolicitada.EXTRA_ID_SOLICITUD, -1);
-
-        final Publicacion pub = new PublicacionDAO(this).obtenerPorId(idPublicacion);
+        final Publicacion pub = IntentCompat.getParcelableExtra(getIntent(), DetallePublicacion.EXTRA_PUBLICACION, Publicacion.class);
         if (pub == null) {
             Toast.makeText(this, R.string.msg_publicacion_no_encontrada, Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
+        final int idPublicacion = pub.getIdPublicacion();
+        final int idSolicitud = pub.getIdSolicitud();
         DetalleVista.llenar(this, pub);
 
         btnMarcar.setOnClickListener(new View.OnClickListener() {

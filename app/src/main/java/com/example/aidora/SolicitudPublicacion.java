@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 
+import androidx.core.content.IntentCompat;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -17,7 +18,6 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import com.example.aidora.Modelo.Publicacion;
-import com.example.aidora.Modelo.PublicacionDAO;
 import com.example.aidora.Modelo.Solicitud;
 import com.example.aidora.Modelo.SolicitudDAO;
 import com.example.aidora.Modelo.Usuario;
@@ -57,8 +57,8 @@ public class SolicitudPublicacion extends AppCompatActivity {
         SelectorFecha.configurar(this, findViewById(R.id.etFechaEntrega), R.string.txt_fecha_entrega);
         SelectorHora.configurar(this, etHoraEntrega);
 
-        final int idPublicacion = getIntent().getIntExtra(DetallePublicacion.EXTRA_ID_PUBLICACION, -1);
-        final Publicacion pub = new PublicacionDAO(this).obtenerPorId(idPublicacion);
+        final Publicacion pub = IntentCompat.getParcelableExtra(getIntent(), DetallePublicacion.EXTRA_PUBLICACION, Publicacion.class);
+        final int idPublicacion = (pub == null) ? -1 : pub.getIdPublicacion();
         final Solicitud solicitud = new SolicitudDAO(this).obtenerPendienteDePublicacion(idPublicacion);
 
         // Si ya no hay solicitud pendiente (por ejemplo ya se aceptó) no hay nada que mostrar.

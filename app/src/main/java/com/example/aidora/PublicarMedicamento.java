@@ -3,7 +3,6 @@ package com.example.aidora;
 import android.content.Intent;
 import android.content.ActivityNotFoundException;
 import android.net.Uri;
-import android.provider.MediaStore;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.view.View;
@@ -14,8 +13,10 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -36,11 +37,33 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PublicarMedicamento extends AppCompatActivity {
-    private static final int CODIGO_CAMARA=101;
-    private static final int CODIGO_GALERIA=102;
+    private static final String ESTADO_URI_FOTO = "uri_foto";
+    private static final String ESTADO_URI_PENDIENTE = "uri_pendiente";
+
     private ImageView imgFotoMedicamento;
     private Uri uriFoto;
+    private Uri uriPendiente;
     private boolean fotoLista = false;
+
+    private final ActivityResultLauncher<Uri> lanzadorCamara =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), exito -> {
+                if (exito && uriPendiente != null) {
+                    uriFoto = uriPendiente;
+                    fotoLista = true;
+                    imgFotoMedicamento.setImageURI(null);
+                    imgFotoMedicamento.setImageURI(uriFoto);
+                }
+                uriPendiente = null;
+            });
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> lanzadorGaleria =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    uriFoto = uri;
+                    fotoLista = true;
+                    imgFotoMedicamento.setImageURI(uriFoto);
+                }
+            });
 
     private final List<PuntoEntrega> puntos = new ArrayList<>();
 
@@ -78,6 +101,12 @@ public class PublicarMedicamento extends AppCompatActivity {
 
         imgFotoMedicamento=findViewById(R.id.imgFotoMedicamento);
 
+        if (savedInstanceState != null) {
+            uriFoto = savedInstanceState.getParcelable(ESTADO_URI_FOTO);
+            uriPendiente = savedInstanceState.getParcelable(ESTADO_URI_PENDIENTE);
+            fotoLista = uriFoto != null;
+            if (fotoLista) imgFotoMedicamento.setImageURI(uriFoto);
+        }
         SelectorFecha.configurar(this, findViewById(R.id.etCaducidad), R.string.txt_caducidad);
 
         btnRegresar.setOnClickListener(new View.OnClickListener() {
@@ -159,59 +188,40 @@ public class PublicarMedicamento extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putParcelable(ESTADO_URI_FOTO, uriFoto);
+        outState.putParcelable(ESTADO_URI_PENDIENTE, uriPendiente);
+    }
+
     private void tomarFoto(){
         try {
+
             File carpeta=new File(getCacheDir(),"imagenes");
             if (!carpeta.exists()){
-                carpeta.mkdir();
+                carpeta.mkdirs();
             }
             File archivoFoto = File.createTempFile("medicamento_", ".jpg", carpeta);
 
-            uriFoto = FileProvider.getUriForFile(
+            uriPendiente = FileProvider.getUriForFile(
                     this,
                     getPackageName() + ".fileprovider",
                     archivoFoto);
 
-            Intent intentCamara = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-            intentCamara.putExtra(MediaStore.EXTRA_OUTPUT, uriFoto);
-            intentCamara.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                    | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-            startActivityForResult(intentCamara, CODIGO_CAMARA);
+            lanzadorCamara.launch(uriPendiente);
         }catch (IOException e){
             Toast.makeText(PublicarMedicamento.this,"Error al crear el archivo de imagen",Toast.LENGTH_SHORT).show();
         }
         catch (ActivityNotFoundException e) {
+            uriPendiente = null;
             Toast.makeText(this, "No se encontró una aplicación de cámara", Toast.LENGTH_SHORT).show();
         }
     }
 
     private void elegirDeGaleria() {
-        try {
-            Intent intentGaleria = new Intent(Intent.ACTION_GET_CONTENT);
-            intentGaleria.setType("image/*");
-            intentGaleria.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(intentGaleria, CODIGO_GALERIA);
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "No se encontró una aplicación de galería", Toast.LENGTH_SHORT).show();
-        }
-
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        if (resultCode == RESULT_OK) {
-            if (requestCode == CODIGO_CAMARA) {
-                fotoLista = true;
-                imgFotoMedicamento.setImageURI(uriFoto);
-
-            } else if (requestCode == CODIGO_GALERIA && data != null && data.getData() != null) {
-                fotoLista = true;
-                uriFoto = data.getData();
-                imgFotoMedicamento.setImageURI(uriFoto);
-            }
-        }
+        lanzadorGaleria.launch(new PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                .build());
     }
 }
