@@ -73,6 +73,27 @@ public class PuntoEntregaDAO {
         return punto;
     }
 
+    public PuntoEntrega obtenerPorNombre(String nombre){
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery("SELECT * FROM punto_entrega WHERE nombre_punto = ? AND  activo = 1", new String[]{nombre});
+
+        PuntoEntrega punto = null;
+
+        if(cursor.moveToFirst()){
+            punto = new PuntoEntrega(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id_punto")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("nombre_punto")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("direccion")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("tipo"))
+            );
+        }
+        cursor.close();
+
+        return punto;
+    }
+
     public List<PuntoEntrega> obtenerPorTipo(String tipo) {
 
         List<PuntoEntrega> lista = new ArrayList<>();

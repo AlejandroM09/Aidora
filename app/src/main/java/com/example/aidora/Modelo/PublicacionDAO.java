@@ -11,6 +11,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class PublicacionDAO {
 
@@ -24,7 +25,7 @@ public class PublicacionDAO {
         List<Publicacion> publicaciones = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        String sql = "SELECT " + "m.codigo_rs, " + "m.nombre_generico, " + "m.lote, " + "m.fecha_cantidad, " + "ep.estado, " + "pe.nombre_punto " + "FROM encabezado_pub ep " + "INNER JOIN detalle_pub dp " + "ON eo.id_pub = dp.id_pub " + "INNER JOIN medicamento m " + " ON dp.id_medicamento = m.id_medicamento " + "INNER JOIN punto_entrega pe " + "ON dp.id_pub = pe.id_punto " + "ORDER BY ep.id_pub DESC";
+        String sql = "SELECT " + "m.codigo_rs, " + "m.nombre_generico, " + "m.lote, " + "m.fecha_caducidad, " + "ep.estado, " + "pe.nombre_punto " + "FROM encabezado_pub ep " + "INNER JOIN detalle_pub dp " + "ON ep.id_pub = dp.id_pub " + "INNER JOIN medicamento m " + " ON dp.id_medicamento = m.id_medicamento " + "INNER JOIN punto_entrega pe " + "ON dp.id_punto = pe.id_punto " + "ORDER BY ep.id_pub DESC";
 
         Cursor cursor = db.rawQuery(sql, null);
 
@@ -53,12 +54,12 @@ public class PublicacionDAO {
         return publicaciones;
     }
 
-    public List<Publicacion> obtenerPublicaionesDisponibles(){
+    public List<Publicacion> obtenerPublicacionesDisponibles(){
         List<Publicacion> publicaciones = new ArrayList<>();
 
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        String sql = "SELECT " + "m.codigo_rs, " + "m.nombre_generico, " + "m.lote, " + "m.fecha_cantidad, " + "ep.estado, " + "pe.nombre_punto " + "FROM encabezado_pub ep " + "INNER JOIN detalle_pub dp " + "ON eo.id_pub = dp.id_pub " + "INNER JOIN medicamento m " + " ON dp.id_medicamento = m.id_medicamento " + "INNER JOIN punto_entrega pe " + "ON dp.id_pub = pe.id_punto " + "WHERE ep.estado = 'Disponible' " ;
+        String sql = "SELECT " + "m.codigo_rs, " + "m.nombre_generico, " + "m.lote, " + "m.fecha_caducidad, " + "ep.estado, " + "pe.nombre_punto " + "FROM encabezado_pub ep " + "INNER JOIN detalle_pub dp " + "ON ep.id_pub = dp.id_pub " + "INNER JOIN medicamento m " + " ON dp.id_medicamento = m.id_medicamento " + "INNER JOIN punto_entrega pe " + "ON dp.id_punto = pe.id_punto " + "WHERE ep.estado = 'Disponible' " ;
 
         Cursor cursor = db.rawQuery(sql, null);
 
@@ -84,6 +85,217 @@ public class PublicacionDAO {
 
         return publicaciones;
     }
+
+
+    public List<Publicacion> obtenerPorUsuario(int idUsuario){
+        List<Publicacion> publicaciones = new ArrayList<>();
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        String sql = "SELECT " + "m.codigo_rs, " + "m.nombre_generico, " + "m.lote, " + "m.fecha_caducidad, " + "ep.estado, " + "pe.nombre_punto, " + "ep.id_pub, " + "ep.id_usuario, " + "m.imagen_paquete, " + "dp.cantidad, " + "pe.id_punto, " + "s.id_solicitud " + "FROM encabezado_pub ep " + "INNER JOIN detalle_pub dp " + "ON ep.id_pub = dp.id_pub " + "INNER JOIN medicamento m " + "ON dp.id_medicamento = m.id_medicamento " + "INNER JOIN punto_entrega pe " + "ON dp.id_punto = pe.id_punto " + "LEFT JOIN solicitud s " + "ON s.id_pub = ep.id_pub " + "AND s.estado = 'Pendiente' " + "WHERE ep.id_usuario = ? " + "ORDER BY ep.id_pub DESC";
+
+        Cursor cursor = db.rawQuery(sql, new String[]{String.valueOf(idUsuario)});
+
+        SimpleDateFormat formato  = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+
+        int ultimoIdPub = -1;
+
+        while (cursor.moveToNext()){
+            int idPub = cursor.getInt(6);
+            if(idPub == ultimoIdPub){
+                continue;
+            }
+            ultimoIdPub = idPub;
+
+            String rs = cursor.getString(0);
+            String nombre = cursor.getString(1);
+            String lote = cursor.getString(2);
+            String fechaString = cursor.getString(3);
+            String estado = cursor.getString(4);
+            String puntoEntrega = cursor.getString(5);
+            Date fecha = null;
+
+            try{
+                fecha = formato.parse(fechaString);
+            }catch (ParseException e){
+                e.printStackTrace();
+            }
+
+            if(estado.equals("Cancelado")){
+                continue;
+            }
+
+            if(estado.equals("Reservado")){
+                estado = Publicacion.ESTADO_PROCESO;
+            } else if(estado.equals("Disponible") && cursor.getInt(11) > 0){
+                estado = Publicacion.ESTADO_SOLICITADO;
+            }
+
+            Publicacion pub = new Publicacion(rs, nombre, lote, estado, fecha);
+
+            pub.setPuntoEntrega(puntoEntrega);
+            pub.setIdPublicacion(cursor.getInt(6));
+            pub.setIdUsuario(cursor.getInt(7));
+            pub.setImagen(cursor.getString(8));
+            pub.setCantidad(cursor.getInt(9));
+            pub.setIdPunto(cursor.getInt(10));
+
+            publicaciones.add(pub);
+        }
+
+        cursor.close();
+
+        return publicaciones;
+    }
+
+    public List<Publicacion> obtenerSolicitadasPor(int idUsuario){
+        List<Publicacion> publicaciones = new ArrayList<>();
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        String sql = "SELECT " + "m.codigo_rs, " + "m.nombre_generico, " + "m.lote, " + "m.fecha_caducidad, " + "ep.estado, " + "pe.nombre_punto, " + "ep.id_pub, " + "ep.id_usuario, " + "m.imagen_paquete, " + "dp.cantidad, " + "pe.id_punto, " + "s.id_solicitud, " + "s.estado " + "FROM encabezado_pub ep " + "INNER JOIN detalle_pub dp " + "ON ep.id_pub = dp.id_pub " + "INNER JOIN medicamento m " + "ON dp.id_medicamento = m.id_medicamento " + "INNER JOIN punto_entrega pe " + "ON dp.id_punto = pe.id_punto " + "INNER JOIN solicitud s " + "ON s.id_pub = ep.id_pub " + "WHERE s.id_usuario = ? " + "ORDER BY s.id_solicitud DESC";
+
+        Cursor cursor = db.rawQuery(sql, new String[]{String.valueOf(idUsuario)});
+
+        SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+
+        while(cursor.moveToNext()){
+            String rs = cursor.getString(0);
+            String nombre = cursor.getString(1);
+            String lote = cursor.getString(2);
+            String fechaString = cursor.getString(3);
+            String estado = cursor.getString(4);
+            String puntoEntrega = cursor.getString(5);
+            Date fecha = null;
+
+            try{
+                fecha = formato.parse(fechaString);
+            } catch (ParseException e){
+                e.printStackTrace();
+            }
+
+            String estadoSolicitud = cursor.getString(12);
+
+            if(estado.equals("Cancelado") || estadoSolicitud.equals("Rechazada")){ continue; }
+
+            if(estadoSolicitud.equals("Pendiente")){
+                estado = Publicacion.ESTADO_SOLICITADO;
+            } else if(estadoSolicitud.equals("Aceptada")){
+                estado = Publicacion.ESTADO_PROCESO;
+            } else{
+                estado = Publicacion.ESTADO_ENTREGADO;
+            }
+
+            Publicacion pub = new Publicacion(rs, nombre, lote, estado, fecha);
+
+            pub.setPuntoEntrega(puntoEntrega);
+            pub.setIdPublicacion(cursor.getInt(6));
+            pub.setIdUsuario(cursor.getInt(7));
+            pub.setImagen(cursor.getString(8));
+            pub.setCantidad(cursor.getInt(9));
+            pub.setIdPunto(cursor.getInt(10));
+            pub.setIdSolicitud(cursor.getInt(11));
+
+            publicaciones.add(pub);
+        }
+        cursor.close();
+
+        return publicaciones;
+    }
+
+    public Publicacion obtenerPorId(int idPublicacion){
+        Publicacion pub = null;
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        String sql = "SELECT " + "m.codigo_rs, " + "m.nombre_generico, " + "m.lote, " + "m.fecha_caducidad, " + "ep.estado, " + "pe.nombre_punto, " + "ep.id_pub, " + "ep.id_usuario, " + "m.imagen_paquete, " + "dp.cantidad, " + "pe.id_punto, " + "s.id_solicitud " + "FROM encabezado_pub ep " + "INNER JOIN detalle_pub dp " + "ON ep.id_pub = dp.id_pub " + "INNER JOIN medicamento m " + "ON dp.id_medicamento = m.id_medicamento " + "INNER JOIN punto_entrega pe " + "ON dp.id_punto = pe.id_punto " + "LEFT JOIN solicitud s " + "ON s.id_pub = ep.id_pub " + "AND s.estado = 'Pendiente' " + "WHERE ep.id_pub = ?";
+
+        Cursor cursor = db.rawQuery(sql, new String[]{String.valueOf(idPublicacion)});
+
+        SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+
+        if(cursor.moveToFirst()){
+            String rs = cursor.getString(0);
+            String nombre = cursor.getString(1);
+            String lote = cursor.getString(2);
+            String fechaString = cursor.getString(3);
+            String estado = cursor.getString(4);
+            String puntoEntrega = cursor.getString(5);
+            Date fecha = null;
+
+            try{
+                fecha = formato.parse(fechaString);
+            }catch (ParseException e){
+                e.printStackTrace();
+            }
+
+            if(estado.equals("Reservado")){
+                estado = Publicacion.ESTADO_PROCESO;
+            }else if(estado.equals("Disponible") && cursor.getInt(11) > 0){
+                estado = Publicacion.ESTADO_SOLICITADO;
+            }
+
+            pub = new Publicacion(rs, nombre, lote, estado, fecha);
+
+            pub.setPuntoEntrega(puntoEntrega);
+            pub.setIdPublicacion(cursor.getInt(6));
+            pub.setIdUsuario(cursor.getInt(7));
+            pub.setImagen(cursor.getString(8));
+            pub.setCantidad(cursor.getInt(9));
+            pub.setIdPunto(cursor.getInt(10));
+        }
+        cursor.close();
+
+        return pub;
+    }
+    public List<Publicacion> obtenerDisponibles(int idUsuarioExcluir){
+        List<Publicacion> publicaciones = new ArrayList<>();
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        String sql = "SELECT " + "m.codigo_rs, " + "m.nombre_generico, " + "m.lote, " + "m.fecha_caducidad, " + "ep.estado, " + "pe.nombre_punto, " + "ep.id_pub, " + "ep.id_usuario, " + "m.imagen_paquete, " + "dp.cantidad, " + "pe.id_punto " + "FROM encabezado_pub ep " + "INNER JOIN detalle_pub dp " + "ON ep.id_pub = dp.id_pub " + "INNER JOIN medicamento m " + "ON dp.id_medicamento = m.id_medicamento " + "INNER JOIN punto_entrega pe " + "ON dp.id_punto = pe.id_punto " + "WHERE ep.estado = 'Disponible' " + "AND ep.id_usuario <> ? " + "ORDER BY ep.id_pub DESC";
+
+        Cursor cursor = db.rawQuery(sql, new String[]{String.valueOf(idUsuarioExcluir)});
+
+        SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+
+        long ahora = new Date().getTime();
+
+        while(cursor.moveToNext()){
+            String rs = cursor.getString(0);
+            String nombre = cursor.getString(1);
+            String lote = cursor.getString(2);
+            String fechaString = cursor.getString(3);
+            String estado = cursor.getString(4);
+            String puntoEntrega = cursor.getString(5);
+            Date fecha = null;
+
+            try{
+                fecha = formato.parse(fechaString);
+            }catch (ParseException e){
+                e.printStackTrace();
+            }
+
+            if(fecha != null && fecha.getTime() + 24 * 60 * 60 * 1000 <= ahora){
+                continue;
+            }
+
+            Publicacion pub = new Publicacion(rs, nombre, lote, estado, fecha);
+
+            pub.setPuntoEntrega(puntoEntrega);
+            pub.setIdPublicacion(cursor.getInt(6));
+            pub.setIdUsuario(cursor.getInt(7));
+            pub.setImagen(cursor.getString(8));
+            pub.setCantidad(cursor.getInt(9));
+            pub.setIdPunto(cursor.getInt(10));
+
+            publicaciones.add(pub);
+        }
+        cursor.close();
+
+        return publicaciones;
+    }
+
 
     public long crearPublicacion(int idUsuario, int idPunto, String nombreGenerico, String codigoRs, String lote, String fechaCaducidad, int cantidad, String imagenPaquete){
 
@@ -126,7 +338,7 @@ public class PublicacionDAO {
 
             stmtDetalle.bindLong(1, idPublicacion);
             stmtDetalle.bindLong(2, idMedicamento);
-            stmtDetalle.bindLong(3, idMedicamento);
+            stmtDetalle.bindLong(3, idPunto);
             stmtDetalle.bindLong(4, cantidad);
 
             stmtDetalle.executeInsert();

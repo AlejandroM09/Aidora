@@ -16,6 +16,8 @@ import androidx.core.content.ContextCompat;
 
 import com.example.aidora.Adaptador.Adaptador;
 import com.example.aidora.Modelo.Publicacion;
+import com.example.aidora.Modelo.PublicacionDAO;
+import com.example.aidora.Utilidades.SesionUsuario;
 import com.example.aidora.R;
 
 import java.util.ArrayList;
@@ -29,6 +31,7 @@ public class MisPublicaciones extends AppCompatActivity {
 
     private final List<Publicacion> todas=new ArrayList<>();
     private Adaptador adapter;
+    private int filtroActual = TODAS;
     private Button btnTodas, btnActivas, btnEntregadas;
 
     @Override
@@ -66,11 +69,6 @@ public class MisPublicaciones extends AppCompatActivity {
 
         RecyclerView recyclerView =findViewById(R.id.rvPublicaciones);
 
-        todas.add(new Publicacion("201M2004 SSA VI","Paracetamol","IJS3H00",Publicacion.ESTADO_DISPONIBLE));
-        todas.add(new Publicacion("201M2004 SSA VI", "Ibuprofeno", "IJS3H00", Publicacion.ESTADO_SOLICITADO));
-        todas.add(new Publicacion("201M2004 SSA VI", "Insulina", "IJS3H00", Publicacion.ESTADO_PROCESO));
-        todas.add(new Publicacion("201M2004 SSA VI", "Metformina", "IJS3H00", Publicacion.ESTADO_ENTREGADO));
-
         adapter=new Adaptador(new ArrayList<>());
 
         adapter.setOnItemClickListener(new Adaptador.OnItemClickListener() {
@@ -84,7 +82,9 @@ public class MisPublicaciones extends AppCompatActivity {
                     intent.putExtra(DetallePublicacion.ES_PROPIA,true);
                     intent.putExtra(DetallePublicacion.EXTRA_ESTADO,p.getEstado());
                 }
+                intent.putExtra(DetallePublicacion.EXTRA_ID_PUBLICACION, p.getIdPublicacion());
                 startActivity(intent);
+
             }
         });
 
@@ -96,7 +96,19 @@ public class MisPublicaciones extends AppCompatActivity {
 
         filtrar(TODAS);
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (adapter == null) return;
+        todas.clear();
+        todas.addAll(new PublicacionDAO(this).obtenerPorUsuario(SesionUsuario.obtenerId(this)));
+        filtrar(filtroActual);
+    }
+
+
     private void filtrar(int filtro) {
+        filtroActual= filtro;
         List<Publicacion> resultado = new ArrayList<>();
         for (Publicacion p : todas) {
             boolean mostrar;

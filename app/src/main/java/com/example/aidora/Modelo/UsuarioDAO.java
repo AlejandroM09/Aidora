@@ -175,4 +175,88 @@ public class UsuarioDAO {
 
         return existe;
     }
+
+    public boolean actualizarCredenciales(int idUsuario, String nuevoEmail, String nuevaContrasena){
+
+        if (nuevoEmail == null && nuevaContrasena == null) {return true;}
+
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+
+        db.beginTransaction();
+
+        try {
+            if (nuevoEmail != null) {
+                SQLiteStatement stmtEmail = db.compileStatement("UPDATE usuario " + "SET email = ? " + "WHERE id_usuario = ?");
+
+                stmtEmail.bindString(1, nuevoEmail);
+                stmtEmail.bindLong(2, idUsuario);
+
+                int filas = stmtEmail.executeUpdateDelete();
+
+                stmtEmail.close();
+
+                if (filas == 0) {return false;}
+            }
+
+            if (nuevaContrasena != null) {
+                SQLiteStatement stmtContrasena = db.compileStatement("UPDATE usuario " + "SET contrasena = ? " + "WHERE id_usuario = ?");
+
+                stmtContrasena.bindString(1, nuevaContrasena);
+                stmtContrasena.bindLong(2, idUsuario);
+
+                int filas = stmtContrasena.executeUpdateDelete();
+
+                stmtContrasena.close();
+
+                if (filas == 0) {return false;}
+            }
+
+            db.setTransactionSuccessful();
+
+            return true;
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    public int contarEntregadas(int idUsuario){
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery("SELECT id_pub FROM encabezado_pub WHERE id_usuario = ? AND estado = 'Entregado'", new String[]{String.valueOf(idUsuario)});
+
+        int total = cursor.getCount();
+
+        cursor.close();
+
+        return total;
+    }
+
+    public boolean existeUsuarioExcepto(String email, int idUsuario){
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery("SELECT id_usuario FROM usuario WHERE email = ? AND id_usuario <> ?", new String[]{email, String.valueOf(idUsuario)});
+
+        boolean existe = cursor.moveToFirst();
+
+        cursor.close();
+
+        return existe;
+    }
+
+
+    public int contarRecibidas(int idUsuario){
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery("SELECT id_solicitud FROM solicitud WHERE id_usuario = ? AND estado = 'Completada'", new String[]{String.valueOf(idUsuario)});
+
+        int total = cursor.getCount();
+
+        cursor.close();
+
+        return total;
+    }
+
 }

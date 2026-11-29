@@ -11,6 +11,7 @@ import android.widget.EditText;
 
 import com.example.aidora.Modelo.Usuario;
 import com.example.aidora.Modelo.UsuarioDAO;
+import com.example.aidora.Utilidades.SesionUsuario;
 import com.example.aidora.Utilidades.Validaciones;
 
 import androidx.activity.EdgeToEdge;
@@ -87,6 +88,8 @@ public class CrearCuenta extends AppCompatActivity {
                     long resultado = usuarioDAO.registrarUsuario(usuario);
 
                     if(resultado> 0){
+                        SesionUsuario.iniciar(CrearCuenta.this, (int) resultado);
+
                         Toast.makeText(CrearCuenta.this, "Cuenta creada correctamente", Toast.LENGTH_SHORT).show();
 
                         Intent irMenu = new Intent(CrearCuenta.this, MenuPrincipal.class);

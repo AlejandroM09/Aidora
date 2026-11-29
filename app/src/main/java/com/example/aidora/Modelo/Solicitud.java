@@ -5,6 +5,10 @@ public class Solicitud {
     private int idUsuario;
     private int idPublicacion;
     private String estado;
+    private String fechaEntrega;
+    private String horaEntrega;
+    private int calificacion;
+    private Usuario solicitante;
 
     public static final String ESTADO_PENDIENTE = "Pendiente";
     public static final String ESTADO_ACEPTADA = "Aceptada";
@@ -40,4 +44,33 @@ public class Solicitud {
     public void setEstado(String estado) {
         this.estado = estado;
     }
+
+    public String getFechaEntrega() {
+        return fechaEntrega;
+    }
+    public void setFechaEntrega(String fechaEntrega) {
+        this.fechaEntrega = fechaEntrega;
+    }
+
+    public String getHoraEntrega() {
+        return horaEntrega;
+    }
+    public void setHoraEntrega(String horaEntrega) {
+        this.horaEntrega = horaEntrega;
+    }
+
+    public int getCalificacion() {
+        return calificacion;
+    }
+    public void setCalificacion(int calificacion) {
+        this.calificacion = calificacion;
+    }
+
+    public Usuario getSolicitante() {
+        return solicitante;
+    }
+    public void setSolicitante(Usuario solicitante) {
+        this.solicitante = solicitante;
+    }
+
 }

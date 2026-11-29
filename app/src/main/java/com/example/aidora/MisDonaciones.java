@@ -17,6 +17,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.aidora.Adaptador.Adaptador;
 import com.example.aidora.Modelo.Publicacion;
+import com.example.aidora.Modelo.PublicacionDAO;
+import com.example.aidora.Utilidades.SesionUsuario;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +31,9 @@ public class MisDonaciones extends AppCompatActivity {
 
     private final List<Publicacion> todas=new ArrayList<>();
     private Adaptador adapter;
+    private int filtroActual = SOLICITADAS;
     private Button btnSolicitadas,btnActivas,btnEntregadas;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -101,10 +105,6 @@ public class MisDonaciones extends AppCompatActivity {
 
         RecyclerView recyclerView=findViewById(R.id.rvDonaciones);
 
-        todas.add(new Publicacion("201M2004 SSA VI", "Paracetamol", "IJS3H00", Publicacion.ESTADO_SOLICITADO));
-        todas.add(new Publicacion("201M2004 SSA VI", "Insulina", "IJS3H00", Publicacion.ESTADO_PROCESO));
-        todas.add(new Publicacion("201M2004 SSA VI", "Metformina", "IJS3H00", Publicacion.ESTADO_ENTREGADO));
-
         adapter = new Adaptador(new ArrayList<>());
 
         adapter.setOnItemClickListener(new Adaptador.OnItemClickListener() {
@@ -117,7 +117,8 @@ public class MisDonaciones extends AppCompatActivity {
                     intent=new Intent(MisDonaciones.this,DetallePublicacionSolicitada.class);
                 }
                 intent.putExtra(DetallePublicacion.EXTRA_ESTADO,p.getEstado());
-                intent.putExtra(DetallePublicacionSolicitada.EXTRA_UBICACION, "CARDI");
+                intent.putExtra(DetallePublicacion.EXTRA_ID_PUBLICACION, p.getIdPublicacion());
+                intent.putExtra(DetallePublicacionSolicitada.EXTRA_ID_SOLICITUD, p.getIdSolicitud());
                 startActivity(intent);
             }
         });
@@ -127,10 +128,20 @@ public class MisDonaciones extends AppCompatActivity {
         btnActivas.setOnClickListener(v -> filtrar(ACTIVAS));
         btnEntregadas.setOnClickListener(v -> filtrar(ENTREGADAS));
 
-        filtrar(SOLICITADAS);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (adapter == null) return;
+        todas.clear();
+        todas.addAll(new PublicacionDAO(this).obtenerSolicitadasPor(SesionUsuario.obtenerId(this)));
+        filtrar(filtroActual);
+    }
+
+
     private void filtrar(int filtro) {
+        filtroActual = filtro;
         List<Publicacion> resultado = new ArrayList<>();
         for (Publicacion p : todas) {
             boolean mostrar;

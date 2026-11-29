@@ -5,10 +5,12 @@ import android.content.ActivityNotFoundException;
 import android.net.Uri;
 import android.provider.MediaStore;
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -20,16 +22,28 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.aidora.Modelo.PublicacionDAO;
+import com.example.aidora.Modelo.PuntoEntrega;
+import com.example.aidora.Modelo.PuntoEntregaDAO;
+import com.example.aidora.Utilidades.Fechas;
+import com.example.aidora.Utilidades.Imagenes;
+import com.example.aidora.Utilidades.SesionUsuario;
 import com.example.aidora.Utilidades.Validaciones;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PublicarMedicamento extends AppCompatActivity {
     private static final int CODIGO_CAMARA=101;
     private static final int CODIGO_GALERIA=102;
     private ImageView imgFotoMedicamento;
     private Uri uriFoto;
+    private boolean fotoLista = false;
+
+    private final List<PuntoEntrega> puntos = new ArrayList<>();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -48,6 +62,19 @@ public class PublicarMedicamento extends AppCompatActivity {
         final EditText etNombre = findViewById(R.id.etNombre);
         final EditText etLote=findViewById(R.id.etLote);
         final EditText etRS=findViewById(R.id.etRS);
+        final EditText etCaducidad=findViewById(R.id.etCaducidad);
+        final Spinner spUbicacion=findViewById(R.id.spUbicacion);
+
+        puntos.addAll(new PuntoEntregaDAO(this).obtenerTodoLosPuntosActivos());
+        List<String> nombresPuntos = new ArrayList<>();
+        for (PuntoEntrega p : puntos) nombresPuntos.add(p.getNombrePunto());
+        ArrayAdapter<String> adaptadorPuntos = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, nombresPuntos);
+
+
+        adaptadorPuntos.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spUbicacion.setAdapter(adaptadorPuntos);
+
+
 
         imgFotoMedicamento=findViewById(R.id.imgFotoMedicamento);
 
@@ -71,10 +98,52 @@ public class PublicarMedicamento extends AppCompatActivity {
                 formularioValido&=Validaciones.validarRS(PublicarMedicamento.this,etRS);
                 if (!formularioValido)return;
 
+                String caducidadIso = Fechas.pantallaAIso(etCaducidad.getText().toString());
+                if (caducidadIso == null) {
+                    etCaducidad.setError(getString(R.string.msg_campo_obligatorio));
+                    return;
+                }
+
+                if (!fotoLista || uriFoto == null) {
+                    Toast.makeText(PublicarMedicamento.this, R.string.msg_foto_obligatoria, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                int posicion = spUbicacion.getSelectedItemPosition();
+                if (posicion < 0 || posicion >= puntos.size()) {
+                    Toast.makeText(PublicarMedicamento.this, R.string.msg_sin_ubicacion, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                try {
+                    String rutaImagen = Imagenes.guardarCopia(PublicarMedicamento.this, uriFoto);
+
+                    long idPublicacion = new PublicacionDAO(PublicarMedicamento.this).crearPublicacion(
+                            SesionUsuario.obtenerId(PublicarMedicamento.this),
+                            puntos.get(posicion).getIdPunto(),
+                            etNombre.getText().toString().trim(),
+                            etRS.getText().toString().trim(),
+                            etLote.getText().toString().trim(),
+                            caducidadIso,
+                            1,
+                            rutaImagen);
+
+                    if (idPublicacion <= 0) {
+                        Toast.makeText(PublicarMedicamento.this, R.string.msg_error_bd, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                } catch (IOException | RuntimeException e) {
+                    Toast.makeText(PublicarMedicamento.this, R.string.msg_error_bd, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                Toast.makeText(PublicarMedicamento.this, R.string.msg_publicacion_creada, Toast.LENGTH_SHORT).show();
                 Intent irMisPublicaciones = new Intent(PublicarMedicamento.this, MisPublicaciones.class);
                 startActivity(irMisPublicaciones);
+                finish();
             }
         });
+
 
         btnTomarFoto.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -135,9 +204,11 @@ public class PublicarMedicamento extends AppCompatActivity {
 
         if (resultCode == RESULT_OK) {
             if (requestCode == CODIGO_CAMARA) {
+                fotoLista = true;
                 imgFotoMedicamento.setImageURI(uriFoto);
 
-            } else if (requestCode == CODIGO_GALERIA && data != null) {
+            } else if (requestCode == CODIGO_GALERIA && data != null && data.getData() != null) {
+                fotoLista = true;
                 uriFoto = data.getData();
                 imgFotoMedicamento.setImageURI(uriFoto);
             }

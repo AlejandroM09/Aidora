@@ -9,6 +9,12 @@ public class Publicacion {
     private String estado;
     private Date caducidad;
     private String puntoEntrega;
+    private int idPublicacion;
+    private int idUsuario;
+    private int idSolicitud;
+    private int idPunto;
+    private int cantidad;
+    private String imagen;
 
     public static final String ESTADO_DISPONIBLE="Disponible";
     public static final String ESTADO_SOLICITADO="Solicitado";
@@ -26,16 +32,36 @@ public class Publicacion {
     public String getRs() {
         return rs;
     }
+
+    public void setRs(String rs) {
+        this.rs = rs;
+    }
+
     public String getNombre() {
         return nombre;
     }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
     public String getLote() {
         return lote;
     }
+
+    public void setLote(String lote) {
+        this.lote = lote;
+    }
+
     public String getEstado() {
         return estado;
     }
     public Date getCaducidad(){ return caducidad; }
+
+    public void setCaducidad(Date caducidad) {
+        this.caducidad = caducidad;
+    }
+
     public String getPuntoEntrega(){ return puntoEntrega; }
 
     public void setPuntoEntrega(String puntoEntrega) {
@@ -60,5 +86,53 @@ public class Publicacion {
 
     public boolean estaSolicitada() {
         return ESTADO_SOLICITADO.equals(estado);
+    }
+
+    public int getIdPublicacion() {
+        return idPublicacion;
+    }
+
+    public void setIdPublicacion(int idPublicacion) {
+        this.idPublicacion = idPublicacion;
+    }
+
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
+    public int getIdSolicitud() {
+        return idSolicitud;
+    }
+
+    public void setIdSolicitud(int idSolicitud) {
+        this.idSolicitud = idSolicitud;
+    }
+
+    public int getIdPunto() {
+        return idPunto;
+    }
+
+    public void setIdPunto(int idPunto) {
+        this.idPunto = idPunto;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
+
+    public String getImagen() {
+        return imagen;
+    }
+
+    public void setImagen(String imagen) {
+        this.imagen = imagen;
     }
 }

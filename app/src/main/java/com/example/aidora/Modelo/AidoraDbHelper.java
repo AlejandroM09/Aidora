@@ -54,6 +54,12 @@ public class AidoraDbHelper extends SQLiteOpenHelper {
     public static final String COLUMN_ID10 = "id_usuario";
     public static final String COLUMN_APELIDO = "apellido";
     public static final String COLUMN_EDAD = "edad";
+    public static final String TABLE_NAME11 = "ayudante";
+    public static final String COLUMN_ID11 = "id_ayudante";
+    public static final String COLUMN_PARENTESCO = "parentesco";
+    public static final String COLUMN_FECHA_SOLICITUD = "fecha_solicitud";
+    public static final String COLUMN_HORA_ENTREGA = "hora_entrega";
+    public static final String COLUMN_CALIFICACION = "calificacion";
 
     public static final String SQL_CREATE_TABLE3 = "CREATE TABLE " + TABLA_NAME3 + " (" +
             COLUMN_ID3 + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -103,19 +109,19 @@ public class AidoraDbHelper extends SQLiteOpenHelper {
 
     public static final String SQL_CREATE_TABLE7 = "CREATE TABLE " + TABLA_NAME7 + " (" +
             COLUMN_ID7 + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
-            COLUMN_ID3 + " INTEGER NOT NULL, " +
+            COLUMN_ID3 + " INTEGER, " +
             COLUMN_NOMBRE_PUNTO + " TEXT NOT NULL, " +
             COLUMN_DIRECCION + " TEXT NOT NULL, " +
             COLUMN_TIPO + " TEXT NOT NULL CHECK(" + COLUMN_TIPO + " IN ('Hospital', 'ONG', 'Centro Comunitario')), " +
             COLUMN_ACTIVO + " BOOLEAN NOT NULL DEFAULT true, " +
             COLUMN_FECHA_ENTREGA + " DATE, " +
-            "FOREIGN KEY (" + COLUMN_ID6 + ") REFERENCES ONG_hospital(" + COLUMN_ID6 + "));";
+            "FOREIGN KEY (" + COLUMN_ID3 + ") REFERENCES administrador(" + COLUMN_ID3 + "));";
 
     public static final String SQL_CREATE_TABLE8 = "CREATE TABLE " + TABLE_NAME8 + " (" +
             COLUMN_ID8 + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
             COLUMN_ID1 + " INTEGER NOT NULL, " +
             COLUMN_ID10 + " INTEGER NOT NULL, " +
-            COLUMN_ID3 + " INTEGER NOT NULL, " +
+            COLUMN_ID3 + " INTEGER, " +
             COLUMN_FECHA_REPORTE + " DATE DEFAULT CURRENT_DATE, " +
             COLUMN_ESTATUS + " TEXT DEFAULT 'Pendiente' CHECK (" + COLUMN_ESTATUS + " IN ( 'Pendiente', 'Confirmado', 'Rechazado')), " +
             "FOREIGN KEY (" + COLUMN_ID1 + ") REFERENCES encabezado_pub (" + COLUMN_ID1 +
@@ -127,6 +133,10 @@ public class AidoraDbHelper extends SQLiteOpenHelper {
             COLUMN_ID10 + " INTEGER NOT NULL, " +
             COLUMN_ID1 + " INTEGER NOT NULL, " +
             COLUMN_ESTADO + " TEXT DEFAULT 'Pendiente' CHECK (" + COLUMN_ESTADO + " IN ( 'Pendiente', 'Aceptada', 'Rechazada', 'Completada')), " +
+            COLUMN_FECHA_SOLICITUD + " DATE DEFAULT CURRENT_DATE, " +
+            COLUMN_FECHA_ENTREGA + " DATE, " +
+            COLUMN_HORA_ENTREGA + " TEXT, " +
+            COLUMN_CALIFICACION + " INTEGER CHECK (" + COLUMN_CALIFICACION + " >= 1 AND " + COLUMN_CALIFICACION + " <= 5), " +
             "FOREIGN KEY (" + COLUMN_ID10 + ") REFERENCES usuario(" + COLUMN_ID10 +
             "), FOREIGN KEY(" + COLUMN_ID1 + ") REFERENCES encabezado_pub(" + COLUMN_ID1 + "));";
 
@@ -138,6 +148,13 @@ public class AidoraDbHelper extends SQLiteOpenHelper {
             COLUMN_EDAD + " INTEGER NOT NULL, " +
             COLUMN_CONTRASENA + " TEXT NOT NULL, " +
             COLUMN_ACTIVO + " BOOLEAN NOT NULL DEFAULT true); ";
+
+    public static final String SQL_CREATE_TABLE11 = "CREATE TABLE " + TABLE_NAME11 + " (" +
+            COLUMN_ID11 + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            COLUMN_ID10 + " INTEGER NOT NULL UNIQUE, " +
+            COLUMN_NOMBRE + " TEXT NOT NULL, " +
+            COLUMN_PARENTESCO + " TEXT NOT NULL, " +
+            "FOREIGN KEY (" + COLUMN_ID10 + ") REFERENCES usuario(" + COLUMN_ID10 + "));";
 
     public AidoraDbHelper(Context context){
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -155,10 +172,30 @@ public class AidoraDbHelper extends SQLiteOpenHelper {
         db.execSQL(SQL_CREATE_TABLE9);
         db.execSQL(SQL_CREATE_TABLE8);
         db.execSQL(SQL_CREATE_TABLE4);
+        db.execSQL(SQL_CREATE_TABLE11);
+        sembrarPuntosEntrega(db);
     }
+
+    private void sembrarPuntosEntrega(SQLiteDatabase db){
+        String[][] puntos = {{"Farmacia DIF",  "Farmacia DIF, Xochicalco 1000, Sta Cruz Atoyac, Benito Juárez, 03310 Ciudad de México, CDMX"},
+                {"CARDI", "CARDI, C. Dr. Lucio 244, Doctores, Cuauhtémoc, 06720 Ciudad de México, CDMX", "Centro Comunitario"},
+                {"Banco Tapitas", "Banco de Tapitas A.C., Playa Pichilingue 31, Militar Marte, Iztacalco, 08830 Ciudad de México, CDMX", "ONG"},
+        };
+        for (String[] p : puntos) {
+            db.execSQL("INSERT INTO " + TABLA_NAME7 + " (" + COLUMN_NOMBRE_PUNTO + ", " + COLUMN_DIRECCION + ", " + COLUMN_TIPO +
+                    ") VALUES (?, ?, ?)", p);
+        }
+    }
+
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int versionAnterior, int nuevaVersion){
-
+        String[] tablas = {TABLE_NAME11, TABLE_NAME4, TABLE_NAME8, TABLE_NAME9, TABLA_NAME2, TABLA_NAME1,
+                TABLA_NAME7, TABLE_NAME6, TABLE_NAME5, TABLA_NAME3, TABLE_NAME10};
+        for (String t : tablas) {
+            db.execSQL("DROP TABLE IF EXISTS " + t);
+        }
+        onCreate(db);
     }
 }
+

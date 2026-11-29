@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.aidora.Modelo.Usuario;
 import com.example.aidora.Modelo.UsuarioDAO;
+import com.example.aidora.Utilidades.SesionUsuario;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -50,17 +51,17 @@ public class IniciarSesion extends AppCompatActivity {
 
                     if(usuario != null){
 
+                        SesionUsuario.iniciar(IniciarSesion.this, usuario.getIdUsuario());
+
                         Toast.makeText(IniciarSesion.this, "Bienvenido " + usuario.getNombre(), Toast.LENGTH_SHORT).show();
 
                         Intent irMenu = new Intent(IniciarSesion.this, MenuPrincipal.class);
-
-                        irMenu.putExtra("idUsuario", usuario.getIdUsuario());
 
                         startActivity(irMenu);
 
                         finish();
                     } else {
-                        Toast.makeText(IniciarSesion.this, "Correro o contraseña incorrectos", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(IniciarSesion.this, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show();
                     }
                 } catch (Exception e){
                     Toast.makeText(IniciarSesion.this, e.toString(), Toast.LENGTH_SHORT).show();

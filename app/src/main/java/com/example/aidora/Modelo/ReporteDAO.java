@@ -1,5 +1,6 @@
 package com.example.aidora.Modelo;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteStatement;
 public class ReporteDAO {
@@ -8,6 +9,18 @@ public class ReporteDAO {
 
     public ReporteDAO(Context context) {
         this.dbHelper = new AidoraDbHelper(context);
+    }
+
+    public boolean existeReporte(int idPublicacion, int idUsuario){
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery("SELECT id_reporte FROM reporte WHERE id_pub = ? AND id_usuario = ?", new String[]{String.valueOf(idPublicacion), String.valueOf(idUsuario)});
+
+        boolean existe = cursor.moveToFirst();
+
+        cursor.close();
+
+        return existe;
     }
 
     public long crearReporte( int idPublicacion, int idUsuario, String motivo, String evidencia){
@@ -19,7 +32,7 @@ public class ReporteDAO {
         db.beginTransaction();
 
         try{
-            String sqlReporte = "INSERT INTO reporte " + "(id_pub, id_usuario) " + "VALUE (?, ?)";
+            String sqlReporte = "INSERT INTO reporte " + "(id_pub, id_usuario) " + "VALUES (?, ?)";
 
             SQLiteStatement stmtReporte = db.compileStatement(sqlReporte);
 

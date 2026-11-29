@@ -218,6 +218,14 @@
                     android:layout_height="wrap_content"
                     android:text="🗺️ Ver en Mapa" />
             </LinearLayout>
+            <Button
+                android:id="@+id/btnMarcarEntregado"
+                style="@style/Boton.Fondo.Oscuro"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="32dp"
+                android:text="@string/btn_marcar_entregado"
+                android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
 </RelativeLayout>

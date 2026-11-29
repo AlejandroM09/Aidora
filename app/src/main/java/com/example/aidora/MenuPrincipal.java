@@ -15,11 +15,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.aidora.Adaptador.Adaptador;
 import com.example.aidora.Modelo.Publicacion;
+import com.example.aidora.Modelo.PublicacionDAO;
+import com.example.aidora.Utilidades.SesionUsuario;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class MenuPrincipal extends AppCompatActivity {
+
+    private Adaptador adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -85,27 +89,28 @@ public class MenuPrincipal extends AppCompatActivity {
             }
         });
 
-        RecyclerView recyclerView;
-        recyclerView =findViewById(R.id.rvMedicamentos);
-        List<Publicacion> publicaciones = new ArrayList<>();
-        publicaciones.add(new Publicacion("201M2004 SSA VI", "Parecetamol", "IJS3H00", "Disponible"));
-        publicaciones.add(new Publicacion("201M2004 SSA VI", "Ibuprofeno", "IJS3H00", "Disponible"));
-        publicaciones.add(new Publicacion("201M2004 SSA VI", "Insulina", "IJS3H00", "Disponible"));
-        publicaciones.add(new Publicacion("201M2004 SSA VI", "Metformia", "IJS3H00", "Disponible"));
-        publicaciones.add(new Publicacion("201M2004 SSA VI", "Losartán", "IJS3H00", "Disponible"));
-        publicaciones.add(new Publicacion("201M2004 SSA VI", "Amnlodipino", "IJS3H00", "Disponible"));
-        publicaciones.add(new Publicacion("201M2004 SSA VI", "Atorvastatina", "IJS3H00", "Disponible"));
+        RecyclerView recyclerView = findViewById(R.id.rvMedicamentos);
 
-        Adaptador adapter = new Adaptador(publicaciones);
+        adapter = new Adaptador(new ArrayList<>());
 
         adapter.setOnItemClickListener(new Adaptador.OnItemClickListener() {
             @Override
             public void onItemClick(Publicacion p) {
                 Intent irDetalle = new Intent(MenuPrincipal.this, DetallePublicacion.class);
+                irDetalle.putExtra(DetallePublicacion.EXTRA_ID_PUBLICACION, p.getIdPublicacion());
+                irDetalle.putExtra(DetallePublicacion.EXTRA_ESTADO, p.getEstado());
                 startActivity(irDetalle);
             }
         });
 
         recyclerView.setAdapter(adapter);
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (adapter == null) return;
+        adapter.actualizar(new PublicacionDAO(this).obtenerDisponibles(SesionUsuario.obtenerId(this)));
+    }
 }
+
