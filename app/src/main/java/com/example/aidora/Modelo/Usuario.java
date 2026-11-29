@@ -6,13 +6,15 @@ public class Usuario {
     private String nombre;
     private String apellido;
     private  String email;
+    private int edad;
     private String contrasena;
     private boolean activo;
 
-    public Usuario(String nombre, String apellido, String email, String contrasena, boolean activo ) {
+    public Usuario(String nombre, String apellido, String email, int edad, String contrasena ) {
         this.nombre = nombre;
         this.apellido = apellido;
         this.email = email;
+        this.edad = edad;
         this.contrasena = contrasena;
         this.activo = true;
     }
@@ -47,6 +49,14 @@ public class Usuario {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public int getEdad() {
+        return edad;
+    }
+
+    public void setEdad(int edad) {
+        this.edad = edad;
     }
 
     public String getContrasena() {

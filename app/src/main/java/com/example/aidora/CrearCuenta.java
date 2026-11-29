@@ -8,6 +8,9 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.EditText;
+
+import com.example.aidora.Modelo.Usuario;
+import com.example.aidora.Modelo.UsuarioDAO;
 import com.example.aidora.Utilidades.Validaciones;
 
 import androidx.activity.EdgeToEdge;
@@ -49,8 +52,53 @@ public class CrearCuenta extends AppCompatActivity {
 
                 if (!esValido) return;
 
-                Intent irMenu = new Intent(CrearCuenta.this, MenuPrincipal.class);
-                startActivity(irMenu);
+                try{
+
+                    String nombreCompleto = etNombreCompleto.getText().toString().trim();
+
+                    String[] partes = nombreCompleto.split(" ", 2);
+
+                    String nombre = partes[0];
+
+                    String apellido = "";
+
+                    if(partes.length > 1){
+                        apellido = partes[1];
+                    }
+
+                    String correo = etUsuario.getText().toString().trim();
+
+                    int edad = Integer.parseInt(etEdad.getText().toString());
+
+                    String contrasena = etPassword.getText().toString().trim();
+
+                    Usuario usuario = new Usuario(nombre, apellido, correo, edad, contrasena);
+
+                    UsuarioDAO usuarioDAO = new UsuarioDAO(CrearCuenta.this);
+
+                    if(usuarioDAO.existeUsuario(correo)){
+                        etUsuario.setError("Este usuario ya existe");
+
+                        etUsuario.requestFocus();
+
+                        return;
+                    }
+
+                    long resultado = usuarioDAO.registrarUsuario(usuario);
+
+                    if(resultado> 0){
+                        Toast.makeText(CrearCuenta.this, "Cuenta creada correctamente", Toast.LENGTH_SHORT).show();
+
+                        Intent irMenu = new Intent(CrearCuenta.this, MenuPrincipal.class);
+
+                        startActivity(irMenu);
+                        finish();
+                    } else {
+                        Toast.makeText(CrearCuenta.this, "No se pudo crear la cuenta", Toast.LENGTH_SHORT).show();
+                    }
+                } catch (Exception e){
+                    Toast.makeText(CrearCuenta.this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                }
 
             }
         });

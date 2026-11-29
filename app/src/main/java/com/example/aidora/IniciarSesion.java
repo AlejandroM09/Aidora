@@ -12,6 +12,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.aidora.Modelo.Usuario;
+import com.example.aidora.Modelo.UsuarioDAO;
+import android.widget.EditText;
+import android.widget.Toast;
+
 public class IniciarSesion extends AppCompatActivity {
 
     @Override
@@ -24,6 +29,9 @@ public class IniciarSesion extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        final EditText etUsuario = findViewById(R.id.etUsuario);
+        final EditText etPassword = findViewById(R.id.etPassword);
         final Button btnLogin = findViewById(R.id.btnLogin);
         final TextView txtCambiar = findViewById(R.id.txtRegistrarse);
 
@@ -31,8 +39,32 @@ public class IniciarSesion extends AppCompatActivity {
             @Override
             public void onClick(View view) {
 
-                Intent irMenu = new Intent(IniciarSesion.this, MenuPrincipal.class);
-                startActivity(irMenu);
+                try{
+                    String correo = etUsuario.getText().toString().trim();
+
+                    String contrasena = etPassword.getText().toString().trim();
+
+                    UsuarioDAO usuarioDAO = new UsuarioDAO(IniciarSesion.this);
+
+                    Usuario usuario = usuarioDAO.iniciarSesion(correo, contrasena);
+
+                    if(usuario != null){
+
+                        Toast.makeText(IniciarSesion.this, "Bienvenido " + usuario.getNombre(), Toast.LENGTH_SHORT).show();
+
+                        Intent irMenu = new Intent(IniciarSesion.this, MenuPrincipal.class);
+
+                        irMenu.putExtra("idUsuario", usuario.getIdUsuario());
+
+                        startActivity(irMenu);
+
+                        finish();
+                    } else {
+                        Toast.makeText(IniciarSesion.this, "Correro o contraseña incorrectos", Toast.LENGTH_SHORT).show();
+                    }
+                } catch (Exception e){
+                    Toast.makeText(IniciarSesion.this, e.toString(), Toast.LENGTH_SHORT).show();
+                }
             }
         });
         txtCambiar.setOnClickListener(new View.OnClickListener() {

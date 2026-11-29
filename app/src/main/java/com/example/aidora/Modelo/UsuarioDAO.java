@@ -19,16 +19,17 @@ public class UsuarioDAO {
 
         SQLiteDatabase db = dbHelper.getWritableDatabase();
 
-        String sql = "INSERT INTO usuario " + "(nombre, apellido, email, contrasena, activo) " + "VALUES (?,?,?,?,?)";
+        String sql = "INSERT INTO usuario " + "(nombre, apellido, email, edad, contrasena, activo) " + "VALUES (?,?,?,?,?,?)";
 
         SQLiteStatement stmtregistrar = db.compileStatement(sql);
 
         stmtregistrar.bindString(1, usuario.getNombre());
         stmtregistrar.bindString(2, usuario.getApellido());
         stmtregistrar.bindString(3, usuario.getEmail());
-        stmtregistrar.bindString(4, usuario.getContrasena());
+        stmtregistrar.bindLong(4,usuario.getEdad());
+        stmtregistrar.bindString(5, usuario.getContrasena());
 
-        stmtregistrar.bindLong(5, usuario.isActivo() ? 1 : 0);
+        stmtregistrar.bindLong(6, usuario.isActivo() ? 1 : 0);
 
         long idUsuario = stmtregistrar.executeInsert();
 
@@ -51,9 +52,12 @@ public class UsuarioDAO {
                     cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
                     cursor.getString(cursor.getColumnIndexOrThrow("apellido")),
                     cursor.getString(cursor.getColumnIndexOrThrow("email")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("constrasena")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("activo")) == 1
-            );
+                    cursor.getInt(cursor.getColumnIndexOrThrow("edad")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("contrasena"))
+                    );
+
+            usuario.setActivo(cursor.getInt(cursor.getColumnIndexOrThrow("activo")) == 1);
+
 
             usuario.setIdUsuario(cursor.getInt((cursor.getColumnIndexOrThrow("id_usuario"))));
         }
@@ -76,11 +80,12 @@ public class UsuarioDAO {
                      cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
                      cursor.getString(cursor.getColumnIndexOrThrow("apellido")),
                      cursor.getString(cursor.getColumnIndexOrThrow("email")),
-                     cursor.getString(cursor.getColumnIndexOrThrow("contrasena")),
-                     cursor.getInt(cursor.getColumnIndexOrThrow("acitvo")) == 1
+                     cursor.getInt(cursor.getColumnIndexOrThrow("edad")),
+                     cursor.getString(cursor.getColumnIndexOrThrow("contrasena"))
              );
+            usuario.setActivo(cursor.getInt(cursor.getColumnIndexOrThrow("activo")) == 1);
 
-             usuario.setIdUsuario(cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")));
+            usuario.setIdUsuario(cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")));
         }
 
         cursor.close();
@@ -101,9 +106,11 @@ public class UsuarioDAO {
                     cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
                     cursor.getString(cursor.getColumnIndexOrThrow("apellido")),
                     cursor.getString(cursor.getColumnIndexOrThrow("email")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("contrasena")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("activo")) == 1
-                    );
+                    cursor.getInt(cursor.getColumnIndexOrThrow("edad")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("contrasena"))
+            );
+            usuario.setActivo(cursor.getInt(cursor.getColumnIndexOrThrow("activo")) == 1);
+
 
             usuario.setIdUsuario(cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")));
             lista.add(usuario);
@@ -155,5 +162,17 @@ public class UsuarioDAO {
 
     public void cerrar() {
         dbHelper.close();
+    }
+
+    public boolean existeUsuario(String email){
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery("SELECT id_usuario FROM usuario WHERE email = ?", new String[]{email});
+
+        boolean existe = cursor.moveToFirst();
+
+        cursor.close();
+
+        return existe;
     }
 }

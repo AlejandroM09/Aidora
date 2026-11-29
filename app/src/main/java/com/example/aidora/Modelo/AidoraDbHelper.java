@@ -53,6 +53,7 @@ public class AidoraDbHelper extends SQLiteOpenHelper {
     public static final String TABLE_NAME10 = "usuario";
     public static final String COLUMN_ID10 = "id_usuario";
     public static final String COLUMN_APELIDO = "apellido";
+    public static final String COLUMN_EDAD = "edad";
 
     public static final String SQL_CREATE_TABLE3 = "CREATE TABLE " + TABLA_NAME3 + " (" +
             COLUMN_ID3 + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -134,6 +135,7 @@ public class AidoraDbHelper extends SQLiteOpenHelper {
             COLUMN_NOMBRE + " TEXT NOT NULL, " +
             COLUMN_APELIDO + " TEXT NOT NULL, " +
             COLUMN_CORREO + " TEXT NOT NULL UNIQUE, " +
+            COLUMN_EDAD + " INTEGER NOT NULL, " +
             COLUMN_CONTRASENA + " TEXT NOT NULL, " +
             COLUMN_ACTIVO + " BOOLEAN NOT NULL DEFAULT true); ";
 
