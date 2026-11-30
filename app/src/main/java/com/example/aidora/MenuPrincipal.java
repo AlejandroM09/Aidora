@@ -2,7 +2,10 @@ package com.example.aidora;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -24,6 +27,7 @@ import java.util.List;
 public class MenuPrincipal extends AppCompatActivity {
 
     private Adaptador adapter;
+    private EditText etBuscar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -96,13 +100,38 @@ public class MenuPrincipal extends AppCompatActivity {
         });
 
         recyclerView.setAdapter(adapter);
+        etBuscar = findViewById(R.id.etBuscar);
+        etBuscar.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) { }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                cargarMedicamentos();
+            }
+        });
+
+    }
+    private void cargarMedicamentos() {
+        int idUsuario = SesionUsuario.obtenerId(this);
+        String texto = etBuscar.getText().toString().trim();
+        PublicacionDAO dao = new PublicacionDAO(this);
+
+        if (texto.isEmpty()) {
+            adapter.actualizar(dao.obtenerDisponibles(idUsuario));
+        } else {
+            adapter.actualizar(dao.buscarDisponibles(texto, idUsuario));
+        }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (adapter == null) return;
-        adapter.actualizar(new PublicacionDAO(this).obtenerDisponibles(SesionUsuario.obtenerId(this)));
+        if (adapter == null || etBuscar == null) return;
+        cargarMedicamentos();
     }
 }
 

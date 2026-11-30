@@ -38,86 +38,61 @@ public class UsuarioDAO {
         return idUsuario;
     }
 
+    private static final String[] COLUMNAS_USUARIO = {
+            "id_usuario", "nombre", "apellido", "email", "edad", "contrasena", "activo"};
+
+    private Usuario leerUsuario(Cursor cursor) {
+        Usuario usuario = new Usuario(
+                cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                cursor.getString(cursor.getColumnIndexOrThrow("apellido")),
+                cursor.getString(cursor.getColumnIndexOrThrow("email")),
+                cursor.getInt(cursor.getColumnIndexOrThrow("edad")),
+                cursor.getString(cursor.getColumnIndexOrThrow("contrasena")));
+        usuario.setActivo(cursor.getInt(cursor.getColumnIndexOrThrow("activo")) == 1);
+        usuario.setIdUsuario(cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")));
+        return usuario;
+    }
+
     public Usuario iniciarSesion(String email, String contrasena){
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        String sql = "SELECT * " + "FROM usuario " + "WHERE email = ? " + "AND contrasena = ? " + "AND activo = 1";
-
-        Cursor cursor = db.rawQuery(sql, new String[]{email, contrasena});
-
-        Usuario usuario = null;
-
-        if(cursor.moveToFirst()){
-            usuario = new Usuario(
-                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("apellido")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("email")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("edad")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("contrasena"))
-                    );
-
-            usuario.setActivo(cursor.getInt(cursor.getColumnIndexOrThrow("activo")) == 1);
-
-
-            usuario.setIdUsuario(cursor.getInt((cursor.getColumnIndexOrThrow("id_usuario"))));
+        Cursor cursor = db.query("usuario", COLUMNAS_USUARIO,
+                "LOWER(email) = LOWER(?) AND contrasena = ? AND activo = ?",
+                new String[]{email, contrasena, "1"},
+                null, null, null);
+        try {
+            return cursor.moveToFirst() ? leerUsuario(cursor) : null;
+        } finally {
+            cursor.close();
         }
-
-        cursor.close();
-
-        return usuario;
     }
 
     public Usuario obtenerUsuarioPorId(int idUsuario){
-
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor= db.rawQuery("SELECT * FROM usuario WHERE id_usuario = ?", new String[]{String.valueOf(idUsuario)});
-
-        Usuario usuario = null;
-
-        if(cursor.moveToFirst()){
-             usuario = new Usuario(
-                     cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
-                     cursor.getString(cursor.getColumnIndexOrThrow("apellido")),
-                     cursor.getString(cursor.getColumnIndexOrThrow("email")),
-                     cursor.getInt(cursor.getColumnIndexOrThrow("edad")),
-                     cursor.getString(cursor.getColumnIndexOrThrow("contrasena"))
-             );
-            usuario.setActivo(cursor.getInt(cursor.getColumnIndexOrThrow("activo")) == 1);
-
-            usuario.setIdUsuario(cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")));
+        Cursor cursor = db.query("usuario", COLUMNAS_USUARIO,
+                "id_usuario = ?", new String[]{String.valueOf(idUsuario)},
+                null, null, null);
+        try {
+            return cursor.moveToFirst() ? leerUsuario(cursor) : null;
+        } finally {
+            cursor.close();
         }
-
-        cursor.close();
-
-        return usuario;
     }
 
     public List<Usuario> obtenerTodos() {
-
         List<Usuario> lista = new ArrayList<>();
-
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT * FROM usuario", null);
-
-        while(cursor.moveToNext()) {
-            Usuario usuario = new Usuario(
-                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("apellido")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("email")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("edad")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("contrasena"))
-            );
-            usuario.setActivo(cursor.getInt(cursor.getColumnIndexOrThrow("activo")) == 1);
-
-
-            usuario.setIdUsuario(cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")));
-            lista.add(usuario);
+        Cursor cursor = db.query("usuario", COLUMNAS_USUARIO,
+                null, null, null, null, "apellido ASC, nombre ASC");
+        try {
+            while (cursor.moveToNext()) {
+                lista.add(leerUsuario(cursor));
+            }
+        } finally {
+            cursor.close();
         }
-
-        cursor.close();
-
         return lista;
     }
 
@@ -167,13 +142,14 @@ public class UsuarioDAO {
     public boolean existeUsuario(String email){
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT id_usuario FROM usuario WHERE email = ?", new String[]{email});
-
-        boolean existe = cursor.moveToFirst();
-
-        cursor.close();
-
-        return existe;
+        Cursor cursor = db.query("usuario", new String[]{"id_usuario"},
+                "LOWER(email) = LOWER(?)", new String[]{email},
+                null, null, null);
+        try {
+            return cursor.moveToFirst();
+        } finally {
+            cursor.close();
+        }
     }
 
     public boolean actualizarCredenciales(int idUsuario, String nuevoEmail, String nuevaContrasena){
@@ -220,43 +196,45 @@ public class UsuarioDAO {
     }
 
     public int contarEntregadas(int idUsuario){
-
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT id_pub FROM encabezado_pub WHERE id_usuario = ? AND estado = 'Entregado'", new String[]{String.valueOf(idUsuario)});
-
-        int total = cursor.getCount();
-
-        cursor.close();
-
-        return total;
+        Cursor cursor = db.query("encabezado_pub", new String[]{"id_pub"},
+                "id_usuario = ? AND estado = ?",
+                new String[]{String.valueOf(idUsuario), "Entregado"},
+                null, null, null);
+        try {
+            return cursor.getCount();
+        } finally {
+            cursor.close();
+        }
     }
 
     public boolean existeUsuarioExcepto(String email, int idUsuario){
-
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT id_usuario FROM usuario WHERE email = ? AND id_usuario <> ?", new String[]{email, String.valueOf(idUsuario)});
-
-        boolean existe = cursor.moveToFirst();
-
-        cursor.close();
-
-        return existe;
+        Cursor cursor = db.query("usuario", new String[]{"id_usuario"},
+                "LOWER(email) = LOWER(?) AND id_usuario <> ?",
+                new String[]{email, String.valueOf(idUsuario)},
+                null, null, null);
+        try {
+            return cursor.moveToFirst();
+        } finally {
+            cursor.close();
+        }
     }
 
-
     public int contarRecibidas(int idUsuario){
-
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT id_solicitud FROM solicitud WHERE id_usuario = ? AND estado = 'Completada'", new String[]{String.valueOf(idUsuario)});
-
-        int total = cursor.getCount();
-
-        cursor.close();
-
-        return total;
+        Cursor cursor = db.query("solicitud", new String[]{"id_solicitud"},
+                "id_usuario = ? AND estado = ?",
+                new String[]{String.valueOf(idUsuario), Solicitud.ESTADO_COMPLETADA},
+                null, null, null);
+        try {
+            return cursor.getCount();
+        } finally {
+            cursor.close();
+        }
     }
 
 }

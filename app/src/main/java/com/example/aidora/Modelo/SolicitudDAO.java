@@ -36,31 +36,56 @@ public class SolicitudDAO {
         return idSolicitud;
     }
 
+    private static final String[] COLUMNAS_SOLICITUD = {
+            "id_solicitud", "id_usuario", "id_pub", "estado",
+            "fecha_entrega", "hora_entrega", "calificacion"};
+
+    private Solicitud leerSolicitud(Cursor cursor) {
+        Solicitud solicitud = new Solicitud(
+                cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")),
+                cursor.getInt(cursor.getColumnIndexOrThrow("id_pub")),
+                cursor.getString(cursor.getColumnIndexOrThrow("estado")));
+        solicitud.setIdSolicitud(cursor.getInt(cursor.getColumnIndexOrThrow("id_solicitud")));
+        solicitud.setFechaEntrega(cursor.getString(cursor.getColumnIndexOrThrow("fecha_entrega")));
+        solicitud.setHoraEntrega(cursor.getString(cursor.getColumnIndexOrThrow("hora_entrega")));
+        solicitud.setCalificacion(cursor.getInt(cursor.getColumnIndexOrThrow("calificacion")));
+        return solicitud;
+    }
+
     public long solicitarPublicacion(int idUsuario, int idPublicacion){
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT id_usuario, estado FROM encabezado_pub WHERE id_pub = ?", new String[]{String.valueOf(idPublicacion)});
-
         int idDueno = -1;
         String estado = null;
-        if(cursor.moveToFirst()){
-            idDueno = cursor.getInt(0);
-            estado = cursor.getString(1);
+        Cursor cursor = db.query("encabezado_pub", new String[]{"id_usuario", "estado"},
+                "id_pub = ?", new String[]{String.valueOf(idPublicacion)},
+                null, null, null);
+        try {
+            if (cursor.moveToFirst()) {
+                idDueno = cursor.getInt(0);
+                estado = cursor.getString(1);
+            }
+        } finally {
+            cursor.close();
         }
 
-        cursor.close();
         if (estado == null || !"Disponible".equals(estado)) return NO_DISPONIBLE;
         if (idDueno == idUsuario) return ES_PROPIA;
 
-        Cursor previa = db.rawQuery("SELECT estado FROM solicitud WHERE id_usuario = ? AND id_pub = ?",
-                new String[]{String.valueOf(idUsuario), String.valueOf(idPublicacion)});
         boolean yaExiste = false;
-        while(previa.moveToNext()){
-            if(!previa.getString(0).equals(Solicitud.ESTADO_RECHAZADA)){
-                yaExiste = true;
+        Cursor previa = db.query("solicitud", new String[]{"estado"},
+                "id_usuario = ? AND id_pub = ?",
+                new String[]{String.valueOf(idUsuario), String.valueOf(idPublicacion)},
+                null, null, null);
+        try {
+            while (previa.moveToNext()) {
+                if (!Solicitud.ESTADO_RECHAZADA.equals(previa.getString(0))) {
+                    yaExiste = true;
+                }
             }
+        } finally {
+            previa.close();
         }
-        previa.close();
 
         if (yaExiste) return YA_SOLICITADA;
 
@@ -68,120 +93,85 @@ public class SolicitudDAO {
     }
 
     public List<Solicitud> obtenerTodas() {
-
         List<Solicitud> lista = new ArrayList<>();
-
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT * FROM solicitud", null);
-
-        while(cursor.moveToNext()) {
-
-            Solicitud solicitud = new Solicitud(
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_pub")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("estado"))
-            );
-
-            solicitud.setIdSolicitud(cursor.getInt(cursor.getColumnIndexOrThrow("id_solicitud")));
-
-            lista.add(solicitud);
+        Cursor cursor = db.query("solicitud", COLUMNAS_SOLICITUD,
+                null, null, null, null, "id_solicitud DESC");
+        try {
+            while (cursor.moveToNext()) {
+                lista.add(leerSolicitud(cursor));
+            }
+        } finally {
+            cursor.close();
         }
-
-        cursor.close();
-
         return lista;
     }
 
     public List<Solicitud> obtenerPorUsuario(int idUsuario) {
-
         List<Solicitud> lista = new ArrayList<>();
-
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT * FROM solicitud " + "WHERE id_usuario = ?", new String[]{String.valueOf(idUsuario)});
-
-        while(cursor.moveToNext()) {
-
-            Solicitud solicitud = new Solicitud(
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_pub")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("estado"))
-            );
-
-            solicitud.setIdSolicitud(cursor.getInt(cursor.getColumnIndexOrThrow("id_solicitud")));
-
-            lista.add(solicitud);
+        Cursor cursor = db.query("solicitud", COLUMNAS_SOLICITUD,
+                "id_usuario = ?", new String[]{String.valueOf(idUsuario)},
+                null, null, "id_solicitud DESC");
+        try {
+            while (cursor.moveToNext()) {
+                lista.add(leerSolicitud(cursor));
+            }
+        } finally {
+            cursor.close();
         }
-
-        cursor.close();
-
         return lista;
     }
 
     public Solicitud obtenerPendienteDePublicacion(int idPublicacion) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery(
-                "SELECT s.*, u.nombre, u.apellido, u.email, u.edad " +
-                        "FROM solicitud s INNER JOIN usuario u ON u.id_usuario = s.id_usuario " +
-                        "WHERE s.id_pub = ? AND s.estado = 'Pendiente' " +
-                        "ORDER BY s.id_solicitud ASC",
-                new String[]{String.valueOf(idPublicacion)});
+        Cursor cursor = db.query(
+                "solicitud s INNER JOIN usuario u ON u.id_usuario = s.id_usuario",
+                new String[]{
+                        "s.id_solicitud AS id_solicitud", "s.id_usuario AS id_usuario",
+                        "s.id_pub AS id_pub", "s.estado AS estado",
+                        "s.fecha_entrega AS fecha_entrega", "s.hora_entrega AS hora_entrega",
+                        "s.calificacion AS calificacion",
+                        "u.nombre AS nombre", "u.apellido AS apellido",
+                        "u.email AS email", "u.edad AS edad"},
+                "s.id_pub = ? AND s.estado = ?",
+                new String[]{String.valueOf(idPublicacion), Solicitud.ESTADO_PENDIENTE},
+                null, null, "s.id_solicitud ASC");
 
         Solicitud solicitud = null;
+        try {
+            if (cursor.moveToFirst()) {
+                solicitud = leerSolicitud(cursor);
 
-        if (cursor.moveToFirst()) {
-            solicitud = new Solicitud(
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_pub")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("estado"))
-            );
-
-            solicitud.setIdSolicitud(cursor.getInt(cursor.getColumnIndexOrThrow("id_solicitud")));
-            solicitud.setFechaEntrega(cursor.getString(cursor.getColumnIndexOrThrow("fecha_entrega")));
-            solicitud.setHoraEntrega(cursor.getString(cursor.getColumnIndexOrThrow("hora_entrega")));
-            solicitud.setCalificacion(cursor.getInt(cursor.getColumnIndexOrThrow("calificacion")));
-
-            Usuario u = new Usuario(
-                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("apellido")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("email")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("edad")),
-                    "");
-            u.setIdUsuario(solicitud.getIdUsuario());
-            solicitud.setSolicitante(u);
+                Usuario u = new Usuario(
+                        cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("apellido")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("email")),
+                        cursor.getInt(cursor.getColumnIndexOrThrow("edad")),
+                        "");
+                u.setIdUsuario(solicitud.getIdUsuario());
+                solicitud.setSolicitante(u);
+            }
+        } finally {
+            cursor.close();
         }
-
-        cursor.close();
-
         return solicitud;
     }
 
     public Solicitud obtenerPorId(int idSolicitud) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT * FROM solicitud WHERE id_solicitud = ?", new String[]{String.valueOf(idSolicitud)});
-
-        Solicitud solicitud = null;
-
-        if(cursor.moveToFirst()) {
-
-            solicitud = new Solicitud(
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_pub")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("estado"))
-            );
-
-            solicitud.setIdSolicitud(cursor.getInt(cursor.getColumnIndexOrThrow("id_solicitud")));
-            solicitud.setFechaEntrega(cursor.getString(cursor.getColumnIndexOrThrow("fecha_entrega")));
-            solicitud.setHoraEntrega(cursor.getString(cursor.getColumnIndexOrThrow("hora_entrega")));
-            solicitud.setCalificacion(cursor.getInt(cursor.getColumnIndexOrThrow("calificacion")));
+        Cursor cursor = db.query("solicitud", COLUMNAS_SOLICITUD,
+                "id_solicitud = ?", new String[]{String.valueOf(idSolicitud)},
+                null, null, null);
+        try {
+            return cursor.moveToFirst() ? leerSolicitud(cursor) : null;
+        } finally {
+            cursor.close();
         }
-
-        cursor.close();
-
-        return solicitud;
     }
 
 

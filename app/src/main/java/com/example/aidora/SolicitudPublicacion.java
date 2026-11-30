@@ -61,7 +61,6 @@ public class SolicitudPublicacion extends AppCompatActivity {
         final int idPublicacion = (pub == null) ? -1 : pub.getIdPublicacion();
         final Solicitud solicitud = new SolicitudDAO(this).obtenerPendienteDePublicacion(idPublicacion);
 
-        // Si ya no hay solicitud pendiente (por ejemplo ya se aceptó) no hay nada que mostrar.
         if (pub == null || solicitud == null || solicitud.getSolicitante() == null) {
             Toast.makeText(this, R.string.msg_solicitud_no_encontrada, Toast.LENGTH_SHORT).show();
             finish();
@@ -90,8 +89,6 @@ public class SolicitudPublicacion extends AppCompatActivity {
                     etFechaEntrega.setError(getString(R.string.msg_campo_obligatorio));
                     return;
                 }
-
-                // Si la entrega es hoy, la hora no puede haber pasado ya.
                 Calendar ahora = Calendar.getInstance();
                 String hoyIso = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(ahora.getTime());
                 String horaActual = new SimpleDateFormat("HH:mm", Locale.US).format(ahora.getTime());

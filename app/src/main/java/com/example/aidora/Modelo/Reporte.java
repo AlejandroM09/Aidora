@@ -14,27 +14,43 @@ public class Reporte {
         this.evidencia = evidencia;
     }
 
-    public int getIdPublicacion() {
-        return idPublicacion;
-    }
-
-    public int getIdUsuario() {
-        return idUsuario;
-    }
-
-    public String getMotivo() {
-        return motivo;
-    }
-
-    public String getEvidencia() {
-        return evidencia;
-    }
-
     public int getIdReporte() {
         return idReporte;
     }
 
     public void setIdReporte(int idReporte) {
         this.idReporte = idReporte;
+    }
+
+    public int getIdPublicacion() {
+        return idPublicacion;
+    }
+
+    public void setIdPublicacion(int idPublicacion) {
+        this.idPublicacion = idPublicacion;
+    }
+
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
+    public String getMotivo() {
+        return motivo;
+    }
+
+    public void setMotivo(String motivo) {
+        this.motivo = motivo;
+    }
+
+    public String getEvidencia() {
+        return evidencia;
+    }
+
+    public void setEvidencia(String evidencia) {
+        this.evidencia = evidencia;
     }
 }

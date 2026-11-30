@@ -142,7 +142,7 @@ public class MisDonaciones extends AppCompatActivity {
                 case ENTREGADAS:
                     mostrar = p.estaEntregada();
                     break;
-                default:                       // SOLICITADAS
+                default:
                     mostrar = p.estaSolicitada();
                     break;
             }

@@ -47,20 +47,23 @@ public class AyudanteDAO {
     public Ayudante obtenerPorUsuario(int idUsuario) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT * FROM ayudante WHERE id_usuario = ?", new String[]{String.valueOf(idUsuario)});
+        Cursor cursor = db.query("ayudante",
+                new String[]{"id_ayudante", "id_usuario", "nombre", "parentesco"},
+                "id_usuario = ?", new String[]{String.valueOf(idUsuario)},
+                null, null, null);
 
         Ayudante ayudante = null;
-
-        if (cursor.moveToFirst()) {
-            ayudante = new Ayudante(
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("parentesco")));
-            ayudante.setIdAyudante(cursor.getInt(cursor.getColumnIndexOrThrow("id_ayudante")));
+        try {
+            if (cursor.moveToFirst()) {
+                ayudante = new Ayudante(
+                        cursor.getInt(cursor.getColumnIndexOrThrow("id_usuario")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("parentesco")));
+                ayudante.setIdAyudante(cursor.getInt(cursor.getColumnIndexOrThrow("id_ayudante")));
+            }
+        } finally {
+            cursor.close();
         }
-
-        cursor.close();
-
         return ayudante;
     }
 

@@ -14,13 +14,15 @@ public class ReporteDAO {
     public boolean existeReporte(int idPublicacion, int idUsuario){
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
-        Cursor cursor = db.rawQuery("SELECT id_reporte FROM reporte WHERE id_pub = ? AND id_usuario = ?", new String[]{String.valueOf(idPublicacion), String.valueOf(idUsuario)});
-
-        boolean existe = cursor.moveToFirst();
-
-        cursor.close();
-
-        return existe;
+        Cursor cursor = db.query("reporte", new String[]{"id_reporte"},
+                "id_pub = ? AND id_usuario = ?",
+                new String[]{String.valueOf(idPublicacion), String.valueOf(idUsuario)},
+                null, null, null);
+        try {
+            return cursor.moveToFirst();
+        } finally {
+            cursor.close();
+        }
     }
 
     public long crearReporte( int idPublicacion, int idUsuario, String motivo, String evidencia){

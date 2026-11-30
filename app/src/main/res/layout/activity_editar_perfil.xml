@@ -68,7 +68,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- BLOQUE 1: nombre de usuario (opcional) -->
             <TextView
                 android:id="@+id/txtUsuarioLabel"
                 style="@style/Texto.Oscuro.Negrita"
@@ -100,7 +99,6 @@
                 android:paddingHorizontal="12dp"
                 android:textSize="14sp" />
 
-            <!-- BLOQUE 2: contraseña (opcional) -->
             <TextView
                 android:id="@+id/txtPasswordLabel"
                 style="@style/Texto.Oscuro.Negrita"

@@ -37,6 +37,14 @@ public class Solicitud {
         return idPublicacion;
     }
 
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
+    public void setIdPublicacion(int idPublicacion) {
+        this.idPublicacion = idPublicacion;
+    }
     public String getEstado() {
         return estado;
     }
