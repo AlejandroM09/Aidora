@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="86dp"
         android:layout_alignParentTop="true"
-        android:text="Mis publicaciones"
+        android:text="@string/txt_mis_publicaciones"
         android:background="@drawable/fondo_encabezado"
         android:textSize="26sp"/>
 
@@ -78,7 +78,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_toStartOf="@id/txtEstado"
                     android:layout_toEndOf="@id/imgIconoMedicamento"
-                    android:text="Nombre del medicamento" />
+                    android:text="@string/txt_nombre_medicamento"/>
 
                 <TextView
                     android:id="@+id/txtRS"
@@ -97,7 +97,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentTop="true"
                     android:layout_alignParentEnd="true"
-                    android:text="Solicitada" />
+                    android:text="@string/txt_solicitada" />
             </RelativeLayout>
 
             <TextView
@@ -106,7 +106,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Información del usuario" />
+                android:text="@string/txt_info_usuario" />
 
             <TextView
                 android:id="@+id/txtNombreUsuario"

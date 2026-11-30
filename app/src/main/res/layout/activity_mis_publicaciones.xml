@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="96dp"
         android:layout_alignParentTop="true"
-        android:text="Mis publicaciones"
+        android:text="@string/txt_mis_publicaciones"
         android:textSize="28sp" />
 
     <include
@@ -40,7 +40,7 @@
             android:layout_height="40dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:text="Todas" />
+            android:text="@string/btn_filtro_todas" />
 
         <Button
             android:id="@+id/btnActivas"
@@ -49,7 +49,7 @@
             android:layout_height="40dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:text="Activas" />
+            android:text="@string/btn_filtro_activas"/>
 
         <Button
             android:id="@+id/btnEntregadas"
@@ -57,7 +57,7 @@
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"
-            android:text="Entregadas"/>
+            android:text="@string/btn_filtro_entregadas"/>
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView

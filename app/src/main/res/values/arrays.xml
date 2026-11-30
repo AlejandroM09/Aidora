@@ -8,8 +8,8 @@
     </string-array>
 
     <string-array name="array_parentescos">
-        <item>Cuidador</item>
-        <item>Familiar</item>
-        <item>Conocido</item>
+        <item>Caregiver</item>
+        <item>Relative</item>
+        <item>Acquaintance</item>
     </string-array>
 </resources>

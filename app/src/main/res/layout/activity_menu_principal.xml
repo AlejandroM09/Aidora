@@ -69,7 +69,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
-                android:text="Buscar medicamento"
+                android:text="@string/txt_buscar_medicamento"
                 android:background="@drawable/caja_solicitar"
                 android:textColor="@color/color_text_on_dark"
                 android:textSize="14sp" />
@@ -83,7 +83,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
-                android:text="Mis donaciones"
+                android:text="@string/txt_mis_donaciones"
                 android:textColor="@color/color_text_primary"
                 android:textSize="14sp" />
         </LinearLayout>
@@ -97,7 +97,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:background="@drawable/caja_input"
-        android:hint="Buscar por nombre o registro sanitario"
+        android:hint="@string/hint_buscar"
         android:importantForAutofill="no"
         android:inputType="text"
         android:maxLines="1"

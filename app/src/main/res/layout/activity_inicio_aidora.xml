@@ -46,7 +46,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/txtTitulo"
                 android:layout_marginTop="15dp"
-                android:text="Conecta con personas\nque tengan medicamento que tú\nnecesitas"
+                android:text="@string/txt_bienvenida"
                 android:textAlignment="center"
                 android:textSize="17dp"
                 />
@@ -59,7 +59,7 @@
                 android:layout_below="@id/txtEslogan"
                 android:layout_marginTop="230dp"
                 android:layout_centerHorizontal="true"
-                android:text="Crear cuenta"
+                android:text="@string/txt_crear_cuenta"
                 />
 
             <Button
@@ -70,7 +70,7 @@
                 android:layout_below="@id/btnCrearCuenta"
                 android:layout_marginTop="20dp"
                 android:layout_centerHorizontal="true"
-                android:text="Iniciar sesión"
+                android:text="@string/txt_iniciar_sesion"
                 />
         </RelativeLayout>
     </ScrollView>

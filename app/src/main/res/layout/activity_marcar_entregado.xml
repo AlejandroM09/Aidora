@@ -36,7 +36,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_toEndOf="@id/btnBack"
-            android:text="Detalles del medicamento" />
+            android:text="@string/txt_titulo_detalle_medicamento" />
     </RelativeLayout>
 
     <Button
@@ -48,7 +48,7 @@
         android:layout_marginStart="25dp"
         android:layout_marginEnd="25dp"
         android:layout_marginBottom="24dp"
-        android:text="Marcar como entregado" />
+        android:text="@string/btn_marcar_entregado" />
 
     <ScrollView
         android:id="@+id/scrollDetallePublicacion"
@@ -90,7 +90,7 @@
                     style="@style/Texto.Oscuro.Negrita"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nombre del medicamento" />
+                    android:text="@string/txt_nombre_medicamento" />
             </LinearLayout>
 
             <LinearLayout
@@ -107,7 +107,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:text="Registro sanitario" />
+                    android:text="@string/txt_registro_sanitario" />
 
                 <TextView
                     android:id="@+id/txtLoteLabel"
@@ -116,7 +116,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:text="Lote" />
+                    android:text="@string/txt_lote_corto" />
             </LinearLayout>
 
             <LinearLayout
@@ -157,7 +157,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Fecha de caducidad" />
+                android:text="@string/txt_caducidad" />
 
             <TextView
                 android:id="@+id/txtFechaCaducidad"
@@ -168,7 +168,7 @@
                 android:background="@drawable/caja_etx"
                 android:gravity="center_vertical"
                 android:paddingHorizontal="12dp"
-                android:text="dd/mm/aaaa" />
+                android:text="@string/txt_formato_fecha" />
 
             <TextView
                 android:id="@+id/txtImagenLabel"
@@ -176,7 +176,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Imagen" />
+                android:text="@string/txt_imagen" />
 
             <ImageView
                 android:id="@+id/imgMedicamento"
@@ -194,7 +194,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Califica la entrega" />
+                android:text="@string/txt_califica_entrega" />
 
             <RatingBar
                 android:id="@+id/ratingEntrega"

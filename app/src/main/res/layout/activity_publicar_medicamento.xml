@@ -38,7 +38,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_toEndOf="@id/btnBack"
-            android:text="Publicar medicamento" />
+            android:text="@string/txt_publicar_medicamento" />
     </RelativeLayout>
 
 
@@ -78,7 +78,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginEnd="4dp"
-                    android:text="Tomar Foto"/>
+                    android:text="@string/btn_tomar_foto"/>
 
                 <Button
                     android:id="@+id/btnElegirGaleria"
@@ -87,7 +87,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="4dp"
-                    android:text="Elegir Galería"/>
+                    android:text="@string/btn_elegir_galeria"/>
             </LinearLayout>
 
             <TextView
@@ -95,7 +95,7 @@
                 style="@style/Texto.Oscuro.Negrita"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nombre del medicamento" />
+                android:text="@string/txt_nombre_medicamento" />
 
             <EditText
                 android:id="@+id/etNombre"
@@ -106,14 +106,14 @@
                 android:inputType="text"
                 android:paddingHorizontal="12dp"
                 android:textSize="14sp"
-                android:hint="Ej. Paracetamol"/>
+                android:hint="@string/hint_nombre_medicamento"/>
             <TextView
                 android:id="@+id/txtLoteLabel"
                 style="@style/Texto.Oscuro.Negrita"
                 android:layout_marginTop="15dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Número de lote" />
+                android:text="@string/txt_numero_lote"/>
             <EditText
                 android:id="@+id/etLote"
                 android:layout_width="match_parent"
@@ -131,7 +131,7 @@
                 android:layout_marginTop="15dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Fecha de caducidad" />
+                android:text="@string/txt_caducidad" />
 
             <EditText
                 android:id="@+id/etCaducidad"
@@ -153,7 +153,7 @@
                 android:layout_marginTop="15dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Código de Registro Sanitario(RS)" />
+                android:text="@string/txt_codigo_rs" />
 
             <EditText
                 android:id="@+id/etRS"
@@ -172,7 +172,7 @@
                 style="@style/Texto.Claro.Negrita.Nota"
                 android:layout_marginTop="20dp"
                 android:padding="16dp"
-                android:text="Nota: El RS está impreso en la caja del medicamento"
+                android:text="@string/txt_nota_rs"
                 android:textSize="14sp" />
             <TextView
                 android:id="@+id/txtPuntoEncuentroLabel"
@@ -180,7 +180,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
-                android:text="Punto de encuentro" />
+                android:text="@string/txt_punto_encuentro" />
             <Spinner
                 android:id="@+id/spUbicacion"
                 android:layout_width="match_parent"
@@ -198,7 +198,7 @@
                 android:layout_marginEnd="5dp"
                 android:layout_marginTop="15dp"
                 app:backgroundTint="@null"
-                android:text="Publicar"
+                android:text="@string/btn_publicar"
                 android:textAllCaps="false"
                 android:textSize="16sp" />
         </LinearLayout>

@@ -36,7 +36,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_toEndOf="@id/btnBack"
-            android:text="Reportar incidencia" />
+            android:text="@string/btn_reportar_incidencia" />
     </RelativeLayout>
 
     <Button
@@ -48,7 +48,7 @@
         android:layout_marginStart="25dp"
         android:layout_marginEnd="25dp"
         android:layout_marginBottom="18dp"
-        android:text="Reportar"
+        android:text="@string/btn_reportar"
         android:textSize="18sp" />
 
     <ScrollView
@@ -117,7 +117,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:text="Ingrese el motivo del reporte:" />
+                        android:text="@string/txt_motivo_reporte"/>
                 </LinearLayout>
 
                 <RadioGroup
@@ -134,7 +134,7 @@
                         android:layout_height="wrap_content"
                         android:buttonTint="@color/color_primary"
                         android:minHeight="40dp"
-                        android:text="Cantidad incompleta" />
+                        android:text="@string/rb_cantidad_incompleta" />
 
                     <RadioButton
                         android:id="@+id/rbEmpaqueDistinto"
@@ -143,7 +143,7 @@
                         android:layout_height="wrap_content"
                         android:buttonTint="@color/color_primary"
                         android:minHeight="40dp"
-                        android:text="Empaque distinto" />
+                        android:text="@string/rb_empaque_distinto"/>
 
                     <RadioButton
                         android:id="@+id/rbCaducidad"
@@ -152,7 +152,7 @@
                         android:layout_height="wrap_content"
                         android:buttonTint="@color/color_primary"
                         android:minHeight="40dp"
-                        android:text="Caducidad diferente a la publicada" />
+                        android:text="@string/rb_caducidad_diferente" />
 
                     <RadioButton
                         android:id="@+id/rbLote"
@@ -161,7 +161,7 @@
                         android:layout_height="wrap_content"
                         android:buttonTint="@color/color_primary"
                         android:minHeight="40dp"
-                        android:text="Lote diferente al publicado" />
+                        android:text="@string/rb_lote_diferente" />
 
                     <RadioButton
                         android:id="@+id/rbNoEntregado"
@@ -170,7 +170,7 @@
                         android:layout_height="wrap_content"
                         android:buttonTint="@color/color_primary"
                         android:minHeight="40dp"
-                        android:text="No me fue entregado nada" />
+                        android:text="@string/rb_no_entregado" />
 
                     <RadioButton
                         android:id="@+id/rbOtro"
@@ -179,7 +179,7 @@
                         android:layout_height="wrap_content"
                         android:buttonTint="@color/color_primary"
                         android:minHeight="40dp"
-                        android:text="Otro:" />
+                        android:text="@string/rb_otro" />
                 </RadioGroup>
 
                 <EditText
@@ -190,7 +190,7 @@
                     android:layout_marginStart="32dp"
                     android:layout_marginEnd="8dp"
                     android:backgroundTint="@color/black"
-                    android:hint="Escribe el motivo"
+                    android:hint="@string/hint_motivo"
                     android:inputType="textCapSentences"
                     android:maxLines="2"
                     android:textSize="14sp" />
@@ -201,7 +201,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Adjunte una imagen de evidencia:" />
+                    android:text="@string/txt_adjunte_evidencia" />
 
                 <Button
                     android:id="@+id/btnAgregarFoto"
@@ -209,7 +209,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="20dp"
-                    android:text="Agregar foto" />
+                    android:text="@string/btn_agregar_foto" />
 
                 <ImageView
                     android:id="@+id/imgFotoMedicamento"

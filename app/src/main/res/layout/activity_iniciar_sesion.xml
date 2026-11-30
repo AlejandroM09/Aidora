@@ -53,7 +53,7 @@
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
                     android:layout_marginBottom="24dp"
-                    android:text="Iniciar sesión"
+                    android:text="@string/txt_iniciar_sesion"
                     android:textSize="20sp" />
 
                 <TextView
@@ -64,7 +64,7 @@
                     android:layout_below="@id/txtLoginTitulo"
                     android:layout_centerHorizontal="true"
                     android:layout_marginBottom="8dp"
-                    android:text="Nombre de usuario"
+                    android:text="@string/nombre_usuario"
                     android:textSize="14sp" />
 
                 <EditText
@@ -86,7 +86,7 @@
                     android:layout_below="@id/etUsuario"
                     android:layout_centerHorizontal="true"
                     android:layout_marginBottom="8dp"
-                    android:text="Contraseña"
+                    android:text="@string/contraseña"
                     android:textSize="14sp" />
 
                 <EditText
@@ -107,7 +107,7 @@
                     android:layout_height="48dp"
                     android:layout_below="@id/etPassword"
                     android:layout_marginBottom="16dp"
-                    android:text="Ingresar" />
+                    android:text="@string/btn_ingresar"/>
 
                 <TextView
                     android:id="@+id/txtRegistrarse"
@@ -116,7 +116,7 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@id/btnLogin"
                     android:layout_centerHorizontal="true"
-                    android:text="¿No tienes una cuenta? Regístrate"
+                    android:text="@string/txt_no_tienes_cuenta"
                     android:textSize="13sp" />
 
             </RelativeLayout>

@@ -38,7 +38,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_toEndOf="@id/btnBack"
-            android:text="Registrar ayudante" />
+            android:text="@string/txt_registrar_ayudante" />
     </RelativeLayout>
 
     <Button
@@ -50,7 +50,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="24dp"
-        android:text="Registrar"
+        android:text="@string/btn_registrar"
         android:textSize="16sp" />
 
     <ScrollView
@@ -73,7 +73,7 @@
                 style="@style/Texto.Oscuro.Negrita"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nombre completo del ayudante" />
+                android:text="@string/txt_nombre_ayudante"/>
 
             <EditText
                 android:id="@+id/etNombreAyudante"
@@ -81,7 +81,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/caja_input"
-                android:hint="Ej. Juan Pérez Soto"
+                android:hint="@string/hint_nombre_ayudante"
                 android:importantForAutofill="no"
                 android:inputType="textPersonName"
                 android:paddingHorizontal="12dp"
@@ -109,7 +109,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:padding="16dp"
-                android:text="Nota: Tu ayudante podrá recoger el medicamento en tu lugar"
+                android:text="@string/txt_nota_ayudante"
                 android:textSize="14sp" />
         </LinearLayout>
     </ScrollView>

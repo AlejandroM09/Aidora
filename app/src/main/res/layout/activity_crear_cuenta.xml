@@ -33,7 +33,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/imgLogo"
                 android:layout_centerHorizontal="true"
-                android:text="Aidora"
+                android:text="@string/app_name"
                 android:textSize="32sp" />
 
             <RelativeLayout
@@ -164,7 +164,7 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@id/btnEnviar"
                     android:layout_centerHorizontal="true"
-                    android:text="¿Ya tienes cuenta? Inicia sesión"
+                    android:text="@string/ya_tienes_cuenta"
                     android:textSize="13sp" />
             </RelativeLayout>
         </RelativeLayout>
