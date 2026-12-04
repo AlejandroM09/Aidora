@@ -26,7 +26,7 @@ public class IniciarSesion extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_iniciar_sesion);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.iniciarSesion), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
